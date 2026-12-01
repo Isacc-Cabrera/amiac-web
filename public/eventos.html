@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos — AMIAC</title>
+<meta name="description" content="Sesiones mensuales, asambleas y eventos de la Academia Mexicana de Informática, A.C., con reseñas y grabaciones.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="eventos">
+<main>
+
+<section class="portada blanco">
+  <div class="contenedor principal" style="padding-bottom:56px">
+    <div class="texto pila" style="gap:18px">
+      <span class="pildora pildora-acento" style="font-size:13px;padding:6px 14px">Próximo evento</span>
+      <h1 data-proximo-titulo>Sesión mensual AMIAC</h1>
+      <p data-proximo-fecha>Próximamente</p>
+      <a class="btn btn-primario" href="index.html#contacto">Quiero recibir la invitación</a>
+    </div>
+    <div class="visual"><div class="panel" style="display:flex;align-items:center;justify-content:center;min-height:320px;background:var(--fondo);border:0"><img src="assets/img/emblema.png" alt="Emblema del 50 aniversario de la AMIAC, 1976-2026" width="1160" height="755"></div></div>
+  </div>
+</section>
+
+<section class="contenedor seccion" style="padding-top:72px">
+  <div class="panel-marino dos" style="align-items:center">
+    <div id="ultimo-imagen" style="flex:0 1 320px;max-height:360px;border-radius:20px;overflow:hidden;background:var(--marino-2) url(assets/img/logo.png) center / 96px auto no-repeat;min-height:200px"></div>
+    <div class="pila" style="gap:12px">
+      <span class="ceja">Último evento</span>
+      <h2 id="ultimo-titulo"></h2>
+      <p id="ultimo-fecha"></p>
+      <button class="btn btn-claro" type="button" id="ultimo-btn">Ver reseña, fotos y video</button>
+    </div>
+  </div>
+</section>
+
+<section class="contenedor seccion" id="listado">
+  <div class="fila entre encabezado-seccion">
+    <div class="pila" style="gap:8px"><h2>Listado de eventos</h2><span class="tenue" id="cuenta-ev" role="status"></span></div>
+    <div class="campo"><label for="buscar-ev">Buscar evento</label><input id="buscar-ev" type="search" placeholder="Tema o título"></div>
+  </div>
+  <div class="filtros" id="filtro-anios" role="group" aria-label="Filtrar por año"></div>
+  <div class="filtros" id="filtro-temas" role="group" aria-label="Filtrar por tema"></div>
+  <div class="lista" id="eventos-lista"></div>
+</section>
+
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp -Rn blueprints/amiac-terminar-sitio/workspace/. .)",
+      "Bash(cp blueprints/amiac-terminar-sitio/workspace/.gitignore .gitignore)",
+      "Bash(true)",
+      "Bash(test *)",
+      "Bash(git init*)",
+      "Bash(git config *)",
+      "Bash(npm install)",
+      "Bash(PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install)",
+      "Bash(PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci)",
+      "Bash(git rev-parse *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git tag *)",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git ls-files *)",
+      "Bash(npm ls*)",
+      "Bash(git check-ignore *)",
+      "Bash(git ls-remote *)",
+      "Bash(git remote get-url *)",
+      "Bash(node scripts/*)",
+      "Bash(node --check *)",
+      "Bash(grep *)",
+      "Bash(du -sk public*)",
+      "Bash(awk *)",
+      "Bash(tr *)",
+      "Bash(wc *)",
+      "Bash(cut *)",
+      "Bash(tail *)",
+      "Bash(curl *)",
+      "Bash(gh auth status*)",
+      "Bash(gh repo view *)",
+      "Bash(npx --yes netlify-cli@27.22.0 status)",
+      "Bash(npx --yes netlify-cli@27.22.0 api listSiteForms *)",
+      "Bash(npx --yes netlify-cli@27.22.0 api listSiteDeploys *)"
+    ],
+    "ask": [
+      "Bash(gh auth switch *)",
+      "Bash(gh repo create *)",
+      "Bash(git push *)",
+      "Bash(npx --yes netlify-cli@27.22.0 deploy *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(gh repo delete *)",
+      "Bash(npx --yes netlify-cli@27.22.0 api deleteSite*)"
+    ]
+  }
+}

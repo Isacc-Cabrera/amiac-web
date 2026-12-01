@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunidad — AMIAC</title>
+<meta name="description" content="Consejo Directivo, Consejo Asesor y Académicos Miembros de la Academia Mexicana de Informática, A.C.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="comunidad">
+<main>
+
+<section class="cabeza-pagina blanco">
+  <div class="contenedor pila" style="gap:18px">
+    <span class="ceja">Comunidad</span>
+    <h1 style="max-width:840px">Las personas que dirigen y conforman la Academia</h1>
+    <nav class="indice" aria-label="Secciones de la página">
+      <a href="#directivo">Consejo Directivo</a><a href="#asesor">Consejo Asesor</a><a href="#directorio">Académicos Miembros</a>
+    </nav>
+  </div>
+</section>
+
+<section class="contenedor seccion" id="directivo" style="padding-top:72px">
+  <div class="fila entre encabezado-seccion">
+    <div class="pila max" style="gap:10px">
+      <h2>Consejo Directivo</h2>
+      <p class="tenue">El Consejo Directivo es el órgano de administración y operación de la Academia, encargado de organizar los eventos mensuales y los especiales, así como de representar a la Academia ante la comunidad de Tecnologías de Información y Comunicaciones para fijar posturas y apoyar en análisis, propuestas y acuerdos de industria. Consta de una Presidencia, una Vicepresidencia, una Secretaría, una Tesorería y Vocales.</p>
+    </div>
+    <div class="fila" style="gap:8px" id="periodos" role="group" aria-label="Periodo del Consejo Directivo"></div>
+  </div>
+  <div class="rejilla" style="--min:250px;gap:16px" id="directivo-lista"></div>
+</section>
+
+<section class="contenedor seccion" id="asesor">
+  <div class="panel-marino pila" style="gap:24px;align-items:stretch">
+    <div class="pila max" style="gap:10px"><h2>Consejo Asesor</h2><p>El Consejo Asesor lo conforman los Expresidentes de la Academia Mexicana de Informática, A.C., quienes apoyan al Presidente en funciones en las áreas estratégicas de la Academia, además de brindar consejo en el día con día al Presidente y al Consejo Directivo.</p></div>
+    <div class="rejilla" style="--min:250px;gap:14px" id="asesor-lista"></div>
+  </div>
+</section>
+
+<section class="contenedor seccion" id="directorio">
+  <div class="fila entre encabezado-seccion">
+    <div class="pila" style="gap:8px"><h2>Académicos Miembros</h2><span class="tenue" id="cuenta-m" role="status"></span></div>
+    <div class="fila" style="align-items:flex-end;gap:12px">
+      <div class="campo"><label for="buscar-m">Buscar por nombre o número</label><input id="buscar-m" type="search" placeholder="Ej. 343 o Padilla"></div>
+      <div class="campo" style="flex:0 1 240px"><label for="orden-m">Ordenar</label><select id="orden-m"><option value="reciente">Ingreso más reciente</option><option value="nombre">Nombre A-Z</option><option value="numero">Número de académico</option></select></div>
+    </div>
+  </div>
+  <div class="directorio">
+    <div class="rejilla compacta" id="miembros"></div>
+    <aside class="panel ficha pila" id="ficha" aria-label="Ficha del académico" aria-live="polite" style="padding:28px"></aside>
+  </div>
+  <div style="display:flex;justify-content:center;padding-top:28px"><button class="btn btn-primario" type="button" id="mas">Mostrar más académicos</button></div>
+</section>
+
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

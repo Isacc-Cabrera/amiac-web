@@ -1,0 +1,378 @@
+[
+  {
+    "id": "E1-T1",
+    "title": "Añadir tokens de diseño en :root",
+    "epic": "01-diseno-y-rendimiento",
+    "dependencies": [],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `node scripts/verificar.mjs tokens` corre THE SYSTEM SHALL imprimir `OK tokens` y salir 0: todos los tokens originales de `:root` conservan su valor y existen `--acento-hover` #e0ad12, `--exito` #15803d, `--error` #b91c1c, `--aviso` #b45309, `--anillo-foco`, `--sombra-1` a `--sombra-3`, `--esp-1` a `--esp-8` (4 a 64px), `--dur-rapida` 150ms, `--dur` 200ms, `--curva` cubic-bezier(.2,.8,.2,1), `--esqueleto-base` #e8eefb y `--esqueleto-brillo` #f4f6fb.",
+      "WHEN `node scripts/verificar.mjs tokens` calcula el contraste WCAG de texto/blanco, texto-2/blanco, tenue/fondo, blanco/marino, marino/acento, marino/acento-hover, azul/blanco, exito/blanco, error/blanco y aviso/blanco THE SYSTEM SHALL encontrar cada par en 4.5:1 o más.",
+      "WHEN `node scripts/verificar.mjs html` corre THE SYSTEM SHALL salir 0: las 5 páginas conservan `lang=\"es-MX\"`, `noindex`, su `data-page` y la carga de data.js antes que site.js.",
+      "WHEN `node scripts/probar-navegador.mjs` corre THE SYSTEM SHALL servir `public/` en 127.0.0.1, abrir las 5 páginas en 375x812 y 1280x800 con el Chrome del sistema y salir 0 sin desborde horizontal ni errores de consola distintos de \"Failed to load resource\".",
+      "WHEN `node --check public/assets/js/site.js` corre THE SYSTEM SHALL salir 0."
+    ],
+    "verify": [
+      "node scripts/verificar.mjs html tokens",
+      "node --check public/assets/js/site.js",
+      "node scripts/probar-navegador.mjs"
+    ],
+    "checkpoint": "paso-01",
+    "files": [
+      "public/assets/css/styles.css"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T2",
+    "title": "Añadir estados de interacción en styles.css",
+    "epic": "01-diseno-y-rendimiento",
+    "dependencies": [
+      "E1-T1"
+    ],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `node scripts/verificar.mjs estados` corre THE SYSTEM SHALL encontrar reglas para `.btn:active`, `.btn:disabled`, `.btn[aria-disabled=\"true\"]`, `.btn[aria-busy=\"true\"]` y su `::after` animado con `@keyframes girar` (rotate).",
+      "WHEN `node scripts/verificar.mjs estados` revisa foco y tarjetas THE SYSTEM SHALL encontrar `:focus-visible` con `var(--anillo-foco)`, `a.tarjeta:hover`/`button.tarjeta:hover` con `transform`, `.btn-acento:hover` con `var(--acento-hover)` y una regla `:user-invalid`.",
+      "WHEN `node scripts/verificar.mjs estados` revisa el movimiento THE SYSTEM SHALL encontrar un bloque `@media (prefers-reduced-motion: reduce)` que anula `animation` y `transition`, y ningún `filter: brightness` en `styles.css`.",
+      "WHEN `node scripts/verificar.mjs html tokens estados` corre THE SYSTEM SHALL salir 0.",
+      "WHEN `node scripts/probar-navegador.mjs` corre THE SYSTEM SHALL salir 0."
+    ],
+    "verify": [
+      "node scripts/verificar.mjs html tokens estados",
+      "node scripts/probar-navegador.mjs"
+    ],
+    "checkpoint": "paso-02",
+    "files": [
+      "public/assets/css/styles.css"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T3",
+    "title": "Preparar site.js para esqueletos y carga de imágenes",
+    "epic": "01-diseno-y-rendimiento",
+    "dependencies": [],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `node --check public/assets/js/site.js` corre THE SYSTEM SHALL salir 0.",
+      "WHEN `node scripts/verificar.mjs html` corre THE SYSTEM SHALL salir 0, incluida la revisión ES5 de site.js (sin `=>`, acento grave, `let`/`const`, `class`, `...` ni `async`/`await`).",
+      "WHEN `grep -q 'function listo(caja)' public/assets/js/site.js` y `grep -q 'listosTodos();' public/assets/js/site.js` corren THE SYSTEM SHALL salir 0: existe el ayudante que quita `[data-esqueleto]` y pone `aria-busy=\"false\"`, y la red de seguridad corre al terminar cada página.",
+      "WHEN `grep -q 'classList.add(\"cargando\")' public/assets/js/site.js` corre THE SYSTEM SHALL salir 0: `conImagen()` marca la caja con `cargando` mientras la imagen carga.",
+      "WHEN `node scripts/probar-navegador.mjs` corre THE SYSTEM SHALL salir 0 sin ningún `pageerror`."
+    ],
+    "verify": [
+      "node --check public/assets/js/site.js",
+      "node scripts/verificar.mjs html",
+      "grep -q 'function listo(caja)' public/assets/js/site.js",
+      "grep -q 'listosTodos();' public/assets/js/site.js",
+      "grep -q 'classList.add(\"cargando\")' public/assets/js/site.js",
+      "node scripts/probar-navegador.mjs"
+    ],
+    "checkpoint": "paso-03",
+    "files": [
+      "public/assets/js/site.js"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T4",
+    "title": "Marcar esqueletos en las 5 páginas",
+    "epic": "01-diseno-y-rendimiento",
+    "dependencies": [
+      "E1-T1",
+      "E1-T3"
+    ],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `node scripts/verificar.mjs esqueletos` revisa `styles.css` THE SYSTEM SHALL encontrar `.esqueleto` con `animation` y `@keyframes brillo`, y las clases `.esqueleto-tarjeta`, `.esqueleto-avatar`, `.esqueleto-linea`, `.esqueleto-cifra` y `.cargando`.",
+      "WHEN `node scripts/verificar.mjs esqueletos` revisa las páginas THE SYSTEM SHALL encontrar con `aria-busy=\"true\"` y al menos un hijo `data-esqueleto` con `aria-hidden=\"true\"` cada contenedor: index `#cifras #eventos-recientes #temas #miembros-recientes #pubs #video-destacado #redes`; academia `#linea-lista #estatutos-docs #publicaciones-docs`; comunidad `#periodos #directivo-lista #asesor-lista #miembros #ficha #cuenta-m`; eventos `#ultimo-imagen #ultimo-titulo #ultimo-fecha #filtro-anios #filtro-temas #eventos-lista #cuenta-ev`; aviso `#aviso-texto`.",
+      "WHEN `node scripts/probar-navegador.mjs` carga cada página en 375x812 y 1280x800 y espera `networkidle` THE SYSTEM SHALL encontrar cero `[data-esqueleto]` y cero `[aria-busy=\"true\"]` fuera de botones, y salir 0.",
+      "WHEN `node scripts/verificar.mjs html` corre THE SYSTEM SHALL salir 0."
+    ],
+    "verify": [
+      "node scripts/verificar.mjs html esqueletos",
+      "node scripts/probar-navegador.mjs"
+    ],
+    "checkpoint": "paso-04",
+    "files": [
+      "public/assets/css/styles.css",
+      "public/*.html"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T5",
+    "title": "Servir fuentes propias en lugar de Google Fonts",
+    "epic": "01-diseno-y-rendimiento",
+    "dependencies": [],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `node scripts/copiar-fuentes.mjs` corre después de `npm install` THE SYSTEM SHALL copiar a `public/assets/fonts/` manrope-latin-500/700/800-normal.woff2 e inter-latin-400/500/600-normal.woff2 y salir 0.",
+      "WHEN `node scripts/verificar.mjs fuentes` corre THE SYSTEM SHALL salir 0: ninguna página ni `styles.css` menciona `fonts.googleapis.com` o `fonts.gstatic.com`, y cada woff2 tiene su `@font-face` con `font-display: swap`.",
+      "WHEN `node scripts/verificar.mjs fuentes` revisa el `<head>` de las 5 páginas THE SYSTEM SHALL encontrar `<link rel=\"preload\">` de `assets/fonts/inter-latin-400-normal.woff2` y `assets/fonts/manrope-latin-800-normal.woff2` con `as=\"font\" type=\"font/woff2\" crossorigin`.",
+      "WHEN `node scripts/verificar.mjs html` corre THE SYSTEM SHALL salir 0 (todo `href` local, incluidas las precargas, existe en disco).",
+      "WHEN `node scripts/probar-navegador.mjs` corre THE SYSTEM SHALL salir 0."
+    ],
+    "verify": [
+      "node scripts/copiar-fuentes.mjs",
+      "node scripts/verificar.mjs html fuentes",
+      "node scripts/probar-navegador.mjs"
+    ],
+    "checkpoint": "paso-05",
+    "files": [
+      "scripts/copiar-fuentes.mjs",
+      "public/assets/fonts/*.woff2",
+      "public/assets/css/styles.css",
+      "public/*.html"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T6",
+    "title": "Optimizar imágenes estáticas y diferir scripts",
+    "epic": "01-diseno-y-rendimiento",
+    "dependencies": [
+      "E1-T5"
+    ],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `node scripts/optimizar-imagenes.mjs --estaticas` corre THE SYSTEM SHALL escribir en `public/assets/img/` mapa-640.avif, mapa-640.webp, mapa.avif, mapa.webp, emblema-640.avif, emblema-640.webp, emblema.avif y emblema.webp, y salir 0.",
+      "WHEN `node scripts/verificar.mjs imagenes` revisa index.html y eventos.html THE SYSTEM SHALL encontrar mapa y emblema dentro de `<picture>` con `<source type=\"image/avif\">` y `<source type=\"image/webp\">` (640 px y ancho original) y el `<img>` original con `width` y `height`; mapa con `fetchpriority=\"high\"` y sin `loading`; emblema con `loading=\"lazy\" decoding=\"async\"`.",
+      "WHEN `node scripts/verificar.mjs imagenes` revisa las 5 páginas THE SYSTEM SHALL encontrar `defer` en `<script src=\"assets/js/data.js\">` y `<script src=\"assets/js/site.js\">`, en ese orden.",
+      "WHEN `node scripts/verificar.mjs presupuesto` corre THE SYSTEM SHALL salir 0: mapa.avif y emblema.avif ≤ 90 KB, cada woff2 ≤ 60 KB, styles.css y site.js ≤ 45 KB, data.js ≤ 300 KB.",
+      "WHEN `node scripts/verificar.mjs html` y `node scripts/probar-navegador.mjs` corren THE SYSTEM SHALL salir 0 (cada entrada de `srcset` existe en disco)."
+    ],
+    "verify": [
+      "node scripts/optimizar-imagenes.mjs --estaticas",
+      "node scripts/verificar.mjs html imagenes presupuesto",
+      "node scripts/probar-navegador.mjs"
+    ],
+    "checkpoint": "paso-06",
+    "files": [
+      "scripts/optimizar-imagenes.mjs",
+      "public/assets/img/*.avif",
+      "public/assets/img/*.webp",
+      "public/*.html",
+      "public/assets/css/styles.css"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T7",
+    "title": "Conectar el boletín a Netlify Forms",
+    "epic": "01-diseno-y-rendimiento",
+    "dependencies": [],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `node scripts/verificar.mjs boletin` corre THE SYSTEM SHALL salir 0: index.html tiene `<form id=\"boletin\" name=\"boletin\" method=\"POST\" data-netlify=\"true\" netlify-honeypot=\"bot-field\">` con `<input type=\"hidden\" name=\"form-name\" value=\"boletin\">`, un campo `bot-field` y `#bol` con `name=\"email\" type=\"email\"`; site.js usa `XMLHttpRequest`, `aria-busy`, `nota-exito` y `nota-error`; styles.css define `.nota-exito` y `.nota-error`.",
+      "WHEN `node scripts/probar-navegador.mjs --boletin` envía `prueba@ejemplo.com` y el POST local a `/` tarda 300 ms THE SYSTEM SHALL mostrar `aria-busy=\"true\"` en el botón de envío mientras dura la petición.",
+      "WHEN ese POST responde 200 THE SYSTEM SHALL poner texto y la clase `nota-exito` en `#boletin-msg`, vaciar `#bol` y dejar el botón sin `aria-busy=\"true\"` y habilitado.",
+      "WHEN ese POST responde 500 THE SYSTEM SHALL poner la clase `nota-error` en `#boletin-msg` con un texto que incluye el correo de `meta.contacto.email` y dejar el botón habilitado.",
+      "WHEN `node --check public/assets/js/site.js` y `node scripts/verificar.mjs html` corren THE SYSTEM SHALL salir 0."
+    ],
+    "verify": [
+      "node --check public/assets/js/site.js",
+      "node scripts/verificar.mjs html boletin",
+      "node scripts/probar-navegador.mjs --boletin"
+    ],
+    "checkpoint": "paso-07",
+    "files": [
+      "public/index.html",
+      "public/assets/js/site.js",
+      "public/assets/css/styles.css"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T1",
+    "title": "Definir cabeceras de caché en netlify.toml",
+    "epic": "02-contenido-y-publicacion",
+    "dependencies": [],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `node scripts/verificar.mjs cabeceras` corre THE SYSTEM SHALL encontrar `publish = \"public\"` y el bloque `/*` con `X-Robots-Tag = \"noindex\"`, `X-Content-Type-Options = \"nosniff\"` y `Referrer-Policy = \"strict-origin-when-cross-origin\"`.",
+      "WHEN `node scripts/verificar.mjs cabeceras` revisa la caché THE SYSTEM SHALL encontrar `Cache-Control = \"public, max-age=31536000, immutable\"` en `/assets/fonts/*`, `/assets/img/*` y `/img/*`, y `Cache-Control = \"public, max-age=3600, must-revalidate\"` en `/assets/css/*` y `/assets/js/*`.",
+      "WHEN `node scripts/verificar.mjs cabeceras` busca reglas amplias THE SYSTEM SHALL no encontrar ningún bloque `/assets/*` con `Cache-Control`, porque Netlify combina los valores de todas las reglas que coinciden."
+    ],
+    "verify": [
+      "node scripts/verificar.mjs cabeceras"
+    ],
+    "checkpoint": "paso-08",
+    "files": [
+      "netlify.toml"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T2",
+    "title": "Importar el contenido real de amiac.org",
+    "epic": "02-contenido-y-publicacion",
+    "dependencies": [
+      "E1-T6"
+    ],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `node scripts/verificar.mjs contenido` corre después de `node scripts/importar-contenido.mjs --descargar` THE SYSTEM SHALL salir 0: `meta.origen` es \"importador\", hay al menos 85 académicos en `miembros` y al menos 20 `eventos`, y `meta.mediaBase` es \"\".",
+      "WHEN `node scripts/verificar.mjs contenido` revisa los medios THE SYSTEM SHALL encontrar bajo `public/` cada ruta relativa de foto, cartel, galería y documento de data.js y cada `data-media` de las páginas.",
+      "WHEN `node scripts/verificar.mjs html presupuesto` corre THE SYSTEM SHALL salir 0 (data.js conserva su encabezado \"no editar a mano\" y pesa ≤ 300 KB).",
+      "WHEN `node scripts/probar-navegador.mjs` corre con toda petición fuera de 127.0.0.1 bloqueada THE SYSTEM SHALL salir 0."
+    ],
+    "verify": [
+      "node scripts/verificar.mjs html contenido presupuesto",
+      "node scripts/probar-navegador.mjs"
+    ],
+    "checkpoint": "paso-09",
+    "files": [
+      "public/assets/js/data.js",
+      "public/img/**",
+      "public/uploads/**",
+      "scripts/importar-contenido.mjs"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T3",
+    "title": "Servir los medios importados en WebP",
+    "epic": "02-contenido-y-publicacion",
+    "dependencies": [
+      "E2-T2"
+    ],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `node scripts/optimizar-imagenes.mjs --importadas` corre THE SYSTEM SHALL dejar un `.webp` hermano (máx. 800 px de ancho, calidad 78) de cada .jpg/.jpeg/.png bajo `public/img/`, escribir `meta.webp = true` en data.js y salir 0.",
+      "WHEN `node scripts/verificar.mjs medios` corre THE SYSTEM SHALL salir 0: `meta.webp` es `true` y cada .jpg/.jpeg/.png bajo `public/img/` tiene su `.webp`.",
+      "WHEN `node scripts/verificar.mjs presupuesto` corre THE SYSTEM SHALL salir 0 con cada `.webp` bajo `public/img/` ≤ 150 KB.",
+      "WHEN `node scripts/probar-navegador.mjs` carga las páginas con `meta.webp` en `true` THE SYSTEM SHALL encontrar que toda `<img>` cuya ruta empieza por `img/` termina en `.webp`, y salir 0.",
+      "WHEN `node --check public/assets/js/site.js` y `node scripts/verificar.mjs html` corren THE SYSTEM SHALL salir 0."
+    ],
+    "verify": [
+      "node scripts/optimizar-imagenes.mjs --importadas",
+      "node scripts/verificar.mjs html medios presupuesto",
+      "node --check public/assets/js/site.js",
+      "node scripts/probar-navegador.mjs"
+    ],
+    "checkpoint": "paso-10",
+    "files": [
+      "public/img/**/*.webp",
+      "public/assets/js/data.js",
+      "public/assets/js/site.js"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T4",
+    "title": "Revisión integral y README",
+    "epic": "02-contenido-y-publicacion",
+    "dependencies": [
+      "E1-T2",
+      "E1-T4",
+      "E1-T7",
+      "E2-T1",
+      "E2-T3"
+    ],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `node scripts/verificar.mjs todo` corre THE SYSTEM SHALL imprimir `OK` para html, tokens, estados, esqueletos, fuentes, imagenes, boletin, cabeceras, contenido, medios y presupuesto, y salir 0.",
+      "WHEN `node scripts/probar-navegador.mjs --boletin` corre THE SYSTEM SHALL salir 0.",
+      "WHEN `du -sk public` corre THE SYSTEM SHALL reportar menos de 100000 KB.",
+      "WHEN `grep` busca `npm run verificar`, `npm run probar` y `optimizar-imagenes.mjs --importadas` en README.md THE SYSTEM SHALL encontrar los tres.",
+      "WHEN `node --check public/assets/js/site.js` corre THE SYSTEM SHALL salir 0."
+    ],
+    "verify": [
+      "node scripts/verificar.mjs todo",
+      "node --check public/assets/js/site.js",
+      "node scripts/probar-navegador.mjs --boletin",
+      "du -sk public | awk '$1 < 100000 {ok=1} END {exit !ok}'",
+      "grep -q 'npm run verificar' README.md",
+      "grep -q 'npm run probar' README.md",
+      "grep -q 'optimizar-imagenes.mjs --importadas' README.md"
+    ],
+    "checkpoint": "paso-11",
+    "files": [
+      "README.md"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T5",
+    "title": "Crear el repo privado en GitHub (con aprobación)",
+    "epic": "02-contenido-y-publicacion",
+    "dependencies": [
+      "E2-T4"
+    ],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `gh repo view Isacc-Cabrera/amiac-web --json visibility -q .visibility` corre con la cuenta `Isacc-Cabrera` activa THE SYSTEM SHALL imprimir `PRIVATE`.",
+      "WHEN `git ls-remote origin refs/heads/main` corre THE SYSTEM SHALL devolver el mismo hash que `git rev-parse main`.",
+      "WHEN `git ls-remote --tags origin paso-11` corre THE SYSTEM SHALL devolver una línea (las etiquetas paso-00 a paso-11 están en GitHub).",
+      "WHEN `git remote get-url origin` corre THE SYSTEM SHALL imprimir una URL que contiene `Isacc-Cabrera/amiac-web`.",
+      "WHEN el bloque Checkpoint termina THE SYSTEM SHALL dejar `isacc-otium` como cuenta activa de gh, comprobado con `gh auth status --active -h github.com`."
+    ],
+    "verify": [
+      "test \"$(gh repo view Isacc-Cabrera/amiac-web --json visibility -q .visibility)\" = PRIVATE",
+      "test \"$(git ls-remote origin refs/heads/main | cut -f1)\" = \"$(git rev-parse main)\"",
+      "test -n \"$(git ls-remote --tags origin paso-11)\"",
+      "git remote get-url origin | grep -q 'Isacc-Cabrera/amiac-web'"
+    ],
+    "checkpoint": "paso-12",
+    "files": [],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T6",
+    "title": "Publicar en Netlify (con aprobación)",
+    "epic": "02-contenido-y-publicacion",
+    "dependencies": [
+      "E2-T4"
+    ],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `curl` pide https://amiac-rediseno.netlify.app/ THE SYSTEM SHALL responder 200.",
+      "WHEN `curl -sI` pide https://amiac-rediseno.netlify.app/ THE SYSTEM SHALL incluir la cabecera `x-robots-tag: noindex`.",
+      "WHEN `curl` pide https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 THE SYSTEM SHALL responder 200 con un `cache-control` que contiene `max-age=31536000, immutable` y no contiene `3600`."
+    ],
+    "verify": [
+      "test \"$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/)\" = 200",
+      "curl -sI https://amiac-rediseno.netlify.app/ | tr -d '\\r' | grep -qi '^x-robots-tag: noindex'",
+      "test \"$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2)\" = 200",
+      "curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\\r' | grep -i '^cache-control:' | grep -q 'max-age=31536000, immutable'",
+      "curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\\r' | grep -i '^cache-control:' | grep -c 3600 | grep -qx 0"
+    ],
+    "checkpoint": "paso-13",
+    "files": [],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T7",
+    "title": "Verificar el sitio en vivo y registrar la publicación",
+    "epic": "02-contenido-y-publicacion",
+    "dependencies": [
+      "E2-T6"
+    ],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `curl` pide `/`, `/academia.html`, `/comunidad.html`, `/eventos.html` y `/aviso-privacidad.html` en https://amiac-rediseno.netlify.app THE SYSTEM SHALL responder 200 a cada una.",
+      "WHEN `curl -s` descarga https://amiac-rediseno.netlify.app/ THE SYSTEM SHALL devolver HTML que contiene `form-name`.",
+      "WHEN `npx --yes netlify-cli@27.22.0 api listSiteForms --data '{\"site_id\":\"ff6ef1e8-1a63-49e1-99bd-94099e3534ae\"}'` corre THE SYSTEM SHALL imprimir JSON que contiene `\"boletin\"`.",
+      "WHEN `curl -sI` pide https://amiac-rediseno.netlify.app/assets/css/styles.css THE SYSTEM SHALL incluir un `cache-control` con `max-age=3600, must-revalidate`.",
+      "WHEN `grep -qF '(paso 14 del' PLAN.md` corre THE SYSTEM SHALL salir 0: PLAN.md registra la publicación, el formulario y lo pendiente para el lanzamiento."
+    ],
+    "verify": [
+      "test \"$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/)\" = 200",
+      "test \"$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/academia.html)\" = 200",
+      "test \"$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/comunidad.html)\" = 200",
+      "test \"$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/eventos.html)\" = 200",
+      "test \"$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/aviso-privacidad.html)\" = 200",
+      "curl -s https://amiac-rediseno.netlify.app/ | grep -q 'form-name'",
+      "npx --yes netlify-cli@27.22.0 api listSiteForms --data '{\"site_id\":\"ff6ef1e8-1a63-49e1-99bd-94099e3534ae\"}' | grep -q '\"boletin\"'",
+      "curl -sI https://amiac-rediseno.netlify.app/assets/css/styles.css | tr -d '\\r' | grep -i '^cache-control:' | grep -q 'max-age=3600, must-revalidate'",
+      "grep -qF '(paso 14 del' PLAN.md"
+    ],
+    "checkpoint": "paso-14",
+    "files": [
+      "PLAN.md"
+    ],
+    "status": "pending"
+  }
+]

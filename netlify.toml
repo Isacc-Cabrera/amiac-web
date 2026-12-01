@@ -1,0 +1,17 @@
+# Sitio estático: no hay paso de build. Netlify publica la carpeta public/ tal cual.
+[build]
+  publish = "public"
+
+# Vista previa: evita que los buscadores indexen este sitio mientras amiac.org siga siendo el oficial.
+# Al publicar en el dominio definitivo, quitar este bloque y el <meta name="robots"> de cada página.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

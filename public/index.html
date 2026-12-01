@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMIAC — Academia Mexicana de Informática, A.C.</title>
+<meta name="description" content="La Academia Mexicana de Informática, A.C. impulsa desde 1976 la cultura, el conocimiento y la aplicación de la informática en México.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="inicio">
+<main>
+
+<section class="portada blanco">
+  <div class="contenedor principal">
+    <div class="texto pila" style="gap:22px">
+      <span class="pildora" style="font-size:13px;padding:6px 14px">1976 — 2026 · 50 aniversario</span>
+      <h1>50 años impulsando la <span class="resalte">informática</span> en México</h1>
+      <p>Una asociación civil de expertos que promueve la cultura, el conocimiento y la aplicación de la informática en todas las esferas de la sociedad mexicana.</p>
+      <div class="fila" style="gap:12px">
+        <a class="btn btn-primario" href="eventos.html">Ver próximos eventos</a>
+        <a class="btn btn-borde" href="academia.html">Conoce la Academia</a>
+      </div>
+    </div>
+    <div class="visual">
+      <img src="assets/img/mapa.jpg" alt="Ilustración de México conectado por redes digitales" width="1072" height="864">
+      <div class="flotante">
+        <div><span class="ceja" style="font-size:12px">Próximo evento</span><strong data-proximo-titulo>Sesión mensual AMIAC</strong><span class="tenue" style="font-size:14px" data-proximo-fecha>Próximamente</span></div>
+        <a class="btn btn-acento btn-chico" href="eventos.html">Más información</a>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor rejilla compacta cifras" id="cifras"></div>
+</section>
+
+<section class="contenedor seccion" style="padding-top:56px" aria-label="Accesos rápidos">
+  <div class="rejilla" style="--min:240px">
+    <a class="tarjeta" href="academia.html#historia"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Historia</h3><p>Del Simposio Internacional de Informática a los 50 años.</p><span class="enlace">Ver más →</span></a>
+    <a class="tarjeta" href="comunidad.html#directivo"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><h3>Consejo Directivo</h3><p>El órgano de administración y operación de la Academia.</p><span class="enlace">Ver más →</span></a>
+    <a class="tarjeta" href="comunidad.html#directorio"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.500-5-4-5.700"/></svg></span><h3>Académicos Miembros</h3><p>Directorio de las y los integrantes de la Academia.</p><span class="enlace">Ver más →</span></a>
+    <a class="tarjeta" href="academia.html#publicaciones"><span class="icono" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg></span><h3>Publicaciones</h3><p>Libros de la AMIAC y Seminarios “Sergio Beltrán”.</p><span class="enlace">Ver más →</span></a>
+  </div>
+</section>
+
+<section class="contenedor seccion">
+  <div class="fila entre encabezado-seccion">
+    <div class="pila" style="gap:8px"><span class="ceja">Eventos</span><h2>Sesiones y eventos recientes</h2></div>
+    <a class="btn btn-borde" href="eventos.html">Ver todos los eventos</a>
+  </div>
+  <div class="rejilla" id="eventos-recientes"></div>
+</section>
+
+<section class="contenedor seccion">
+  <div class="panel-marino pila" style="gap:28px;align-items:stretch">
+    <div class="pila" style="gap:10px"><h2>Los temas que discutimos</h2><p class="max">Explora las sesiones de la Academia por línea temática.</p></div>
+    <div class="rejilla" style="--min:220px;gap:14px" id="temas"></div>
+  </div>
+</section>
+
+<section class="contenedor seccion dos" style="align-items:center">
+  <div class="panel" style="display:flex;align-items:center;justify-content:center;min-height:340px"><img src="assets/img/emblema.png" alt="Emblema del 50 aniversario de la AMIAC, 1976-2026" width="1160" height="755"></div>
+  <div class="pila" style="gap:18px">
+    <span class="ceja">¿Quiénes somos?</span>
+    <h2>Una Academia que privilegia la calidad sobre la cantidad</h2>
+    <p class="tenue">Fundada en septiembre de 1976, la AMIAC nació como un espacio de discusión, compañerismo e intercambio de ideas para promover el uso de la informática a favor de la sociedad.</p>
+    <div class="rejilla" style="--min:220px;gap:16px;width:100%">
+      <div class="tarjeta" style="padding:22px"><h3 style="font-size:18px">Misión</h3><p>Impulsar la cultura, el conocimiento y la aplicación de la informática en la vida cotidiana y productiva del país.</p></div>
+      <div class="tarjeta" style="padding:22px"><h3 style="font-size:18px">Visión</h3><p>Ser un referente nacional por su prestigio, objetividad, imparcialidad, profesionalismo y competencia.</p></div>
+    </div>
+    <a class="btn btn-primario" href="academia.html">Historia, misión y estatutos</a>
+  </div>
+</section>
+
+<section class="contenedor seccion">
+  <div class="pila encabezado-seccion" style="gap:8px"><span class="ceja">Línea de tiempo</span><h2>Cinco décadas en cinco momentos</h2></div>
+  <div class="rejilla" style="--min:200px;gap:16px">
+    <div class="tarjeta hito"><strong>1976</strong><p>Se funda en septiembre la Academia Mexicana de Informática, A.C.</p></div>
+    <div class="tarjeta hito"><strong>1994</strong><p>Premio al Mérito Informático al Dr. Adolfo Guzmán Arenas.</p></div>
+    <div class="tarjeta hito"><strong>1996</strong><p>La Academia coordina los seminarios TIDAP 96, 97 y 98.</p></div>
+    <div class="tarjeta hito"><strong>40 años</strong><p>Primer libro: “Reflexiones de la Academia Mexicana de Informática”.</p></div>
+    <div class="tarjeta hito"><strong>2026</strong><p>50 aniversario, celebrado en el Palacio de Minería.</p></div>
+  </div>
+  <a class="enlace" href="academia.html#linea" style="margin-top:12px">Ver todas las presidencias →</a>
+</section>
+
+<section class="contenedor seccion">
+  <div class="fila entre encabezado-seccion">
+    <div class="pila" style="gap:8px"><span class="ceja">Académicos miembros</span><h2>Las personas detrás de la Academia</h2></div>
+    <a class="btn btn-borde" href="comunidad.html#directorio">Ver directorio completo</a>
+  </div>
+  <div class="rejilla compacta" style="--min:170px;gap:16px" id="miembros-recientes"></div>
+</section>
+
+<section class="contenedor seccion dos">
+  <div class="panel pila" style="gap:14px;align-items:stretch">
+    <span class="ceja">Publicaciones</span><h2 style="font-size:30px">Libros y seminarios</h2>
+    <div id="pubs"></div>
+    <a class="enlace" href="academia.html#publicaciones">Ver todas las publicaciones →</a>
+  </div>
+  <div class="panel pila" style="gap:14px;align-items:stretch">
+    <span class="ceja">Videoteca</span><h2 style="font-size:30px">Sesiones grabadas</h2>
+    <div id="video-destacado"></div>
+    <a class="enlace" href="eventos.html">Ver todas las grabaciones →</a>
+  </div>
+</section>
+
+<section class="contenedor seccion dos" id="contacto">
+  <div class="panel panel-tinte pila">
+    <h2 style="font-size:30px">Boletín AMIAC</h2>
+    <p style="color:var(--texto-2)">Recibe la invitación a cada sesión mensual y las novedades de la Academia.</p>
+    <form id="boletin" class="fila" style="width:100%;align-items:flex-end;gap:10px">
+      <div class="campo"><label for="bol">Correo electrónico</label><input id="bol" type="email" required placeholder="nombre@correo.com" autocomplete="email"></div>
+      <button class="btn btn-primario" type="submit">Suscribirme</button>
+    </form>
+    <p class="nota" id="boletin-msg" role="status"></p>
+  </div>
+  <div class="panel pila">
+    <h2 style="font-size:30px">Contacto y prensa</h2>
+    <p class="tenue">Para medios, instituciones y personas interesadas en formar parte de la Academia.</p>
+    <a class="enlace" id="contacto-correo" href="#contacto" style="font-size:18px"></a>
+    <div class="fila" style="gap:8px" id="redes"></div>
+  </div>
+</section>
+
+<section class="contenedor seccion">
+  <div class="panel-marino fila entre" style="align-items:center">
+    <div class="pila max" style="gap:10px"><h2>Acompáñanos en la próxima sesión mensual</h2><p>Un espacio para discutir el presente y el futuro de la informática en México.</p></div>
+    <a class="btn btn-acento" href="eventos.html">Ver calendario de eventos</a>
+  </div>
+</section>
+
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
