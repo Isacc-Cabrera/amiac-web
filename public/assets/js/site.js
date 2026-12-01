@@ -94,7 +94,7 @@
       if (e.key === "Escape" && nav.classList.contains("abierto")) { menu(false); boton.focus(); }
     });
     var cab = h("header", { class: "cabecera" }, h("div", { class: "contenedor" },
-      h("a", { class: "marca", href: "index.html" }, h("img", { src: "assets/img/logo.png", alt: "AMIAC, 50 años" }), h("span", { text: "Academia Mexicana de Informática, A.C." })),
+      h("a", { class: "marca", href: "index.html" }, h("img", { src: "assets/img/logo-transparente.png", alt: "AMIAC, 50 años" }), h("span", { text: "Academia Mexicana de Informática, A.C." })),
       boton, nav));
     var main = $("main");
     document.body.insertBefore(cab, main);
@@ -108,7 +108,7 @@
     }
     document.body.appendChild(h("footer", { class: "pie" },
       h("div", { class: "contenedor columnas" },
-        h("div", { class: "col", style: "max-width:300px" }, h("img", { src: "assets/img/logo.png", alt: "AMIAC", style: "height:64px;width:auto;margin-bottom:8px;align-self:flex-start" }), h("span", { class: "nota", text: "Academia Mexicana de Informática, A.C. Desde 1976." })),
+        h("div", { class: "col", style: "max-width:300px" }, h("img", { src: "assets/img/logo-transparente.png", alt: "AMIAC", style: "height:64px;width:auto;margin-bottom:8px;align-self:flex-start" }), h("span", { class: "nota", text: "Academia Mexicana de Informática, A.C. Desde 1976." })),
         col("La Academia", [["academia.html#historia", "Historia"], ["academia.html#mision", "Misión y Visión"], ["academia.html#linea", "Línea de tiempo"], ["academia.html#estatutos", "Histórico Estatutos"], ["academia.html#publicaciones", "Publicaciones"]]),
         col("Comunidad", [["comunidad.html#directivo", "Consejo Directivo"], ["comunidad.html#asesor", "Consejo Asesor"], ["comunidad.html#directorio", "Académicos Miembros"], ["eventos.html", "Eventos"]]),
         redes),

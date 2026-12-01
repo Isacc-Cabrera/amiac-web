@@ -160,7 +160,7 @@ a.tarjeta:hover, button.tarjeta:hover:not(:disabled) { border-color: var(--marin
 
 /* Eventos */
 .evento-tarjeta { padding: 0; overflow: hidden; gap: 0; text-align: left; font: inherit; cursor: pointer; }
-.evento-tarjeta .imagen { height: 200px; background: var(--tinte) url("../img/logo.png") center / 84px auto no-repeat; }
+.evento-tarjeta .imagen { height: 200px; background: var(--tinte) url("../img/logo-transparente.png") center / 84px auto no-repeat; }
 .evento-tarjeta .imagen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .evento-tarjeta .cuerpo { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .evento-tarjeta h3 { font-size: 18px; }
