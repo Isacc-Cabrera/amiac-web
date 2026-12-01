@@ -29,11 +29,11 @@
 
 <section class="contenedor seccion" style="padding-top:72px">
   <div class="panel-marino dos" style="align-items:center">
-    <div id="ultimo-imagen" style="flex:0 1 320px;max-height:360px;border-radius:20px;overflow:hidden;background:var(--marino-2) url(assets/img/logo.png) center / 96px auto no-repeat;min-height:200px"></div>
+    <div id="ultimo-imagen" style="flex:0 1 320px;max-height:360px;border-radius:20px;overflow:hidden;background:var(--marino-2) url(assets/img/logo.png) center / 96px auto no-repeat;min-height:200px" aria-busy="true"><span class="esqueleto" style="width:100%;min-height:200px;border-radius:0" data-esqueleto aria-hidden="true"></span></div>
     <div class="pila" style="gap:12px">
       <span class="ceja">Último evento</span>
-      <h2 id="ultimo-titulo"></h2>
-      <p id="ultimo-fecha"></p>
+      <h2 id="ultimo-titulo" aria-busy="true"><span class="esqueleto esqueleto-linea" style="height:40px;width:80%" data-esqueleto aria-hidden="true"></span></h2>
+      <p id="ultimo-fecha" aria-busy="true"><span class="esqueleto esqueleto-linea" style="width:40%" data-esqueleto aria-hidden="true"></span></p>
       <button class="btn btn-claro" type="button" id="ultimo-btn">Ver reseña, fotos y video</button>
     </div>
   </div>
@@ -41,12 +41,12 @@
 
 <section class="contenedor seccion" id="listado">
   <div class="fila entre encabezado-seccion">
-    <div class="pila" style="gap:8px"><h2>Listado de eventos</h2><span class="tenue" id="cuenta-ev" role="status"></span></div>
+    <div class="pila" style="gap:8px"><h2>Listado de eventos</h2><span class="tenue" id="cuenta-ev" role="status" aria-busy="true"><span class="esqueleto esqueleto-linea" style="display:inline-block;width:120px;margin:0" data-esqueleto aria-hidden="true"></span></span></div>
     <div class="campo"><label for="buscar-ev">Buscar evento</label><input id="buscar-ev" type="search" placeholder="Tema o título"></div>
   </div>
-  <div class="filtros" id="filtro-anios" role="group" aria-label="Filtrar por año"></div>
-  <div class="filtros" id="filtro-temas" role="group" aria-label="Filtrar por tema"></div>
-  <div class="lista" id="eventos-lista"></div>
+  <div class="filtros" id="filtro-anios" role="group" aria-label="Filtrar por año" aria-busy="true"><span class="esqueleto esqueleto-linea" style="width:96px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span><span class="esqueleto esqueleto-linea" style="width:96px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span><span class="esqueleto esqueleto-linea" style="width:96px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span><span class="esqueleto esqueleto-linea" style="width:96px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span><span class="esqueleto esqueleto-linea" style="width:96px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span></div>
+  <div class="filtros" id="filtro-temas" role="group" aria-label="Filtrar por tema" aria-busy="true"><span class="esqueleto esqueleto-linea" style="width:150px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span><span class="esqueleto esqueleto-linea" style="width:150px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span><span class="esqueleto esqueleto-linea" style="width:150px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span><span class="esqueleto esqueleto-linea" style="width:150px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span><span class="esqueleto esqueleto-linea" style="width:150px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span><span class="esqueleto esqueleto-linea" style="width:150px;height:44px;border-radius:999px;margin:0" data-esqueleto aria-hidden="true"></span></div>
+  <div class="lista" id="eventos-lista" aria-busy="true"><div class="esqueleto esqueleto-tarjeta" style="height:106px;border-radius:20px" data-esqueleto aria-hidden="true"></div><div class="esqueleto esqueleto-tarjeta" style="height:106px;border-radius:20px" data-esqueleto aria-hidden="true"></div><div class="esqueleto esqueleto-tarjeta" style="height:106px;border-radius:20px" data-esqueleto aria-hidden="true"></div><div class="esqueleto esqueleto-tarjeta" style="height:106px;border-radius:20px" data-esqueleto aria-hidden="true"></div></div>
 </section>
 
 </main>
