@@ -23,7 +23,7 @@ description: Refresca el contenido del sitio AMIAC desde amiac.org (académicos,
    Este paso es obligatorio después del importador: con `meta.webp` en `true`, el sitio pide el
    `.webp` de cada imagen y una foto nueva sin su `.webp` se vería rota.
 3. Borra los originales, que el sitio ya no pide (decisión del 2026-11-30 para que `public/` quede bajo 130 MB):
-   `find public/img -type f ( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' ) -delete`
+   `find public/img -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -delete`
 4. Verifica.
 
 ## Verify
