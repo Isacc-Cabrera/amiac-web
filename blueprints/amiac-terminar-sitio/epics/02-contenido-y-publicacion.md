@@ -520,8 +520,8 @@ Copiado tal cual del arreglo `acceptance` de esta tarea en `tasks.json`. Cada un
 test "$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/)" = 200   # expect: exit 0
 curl -sI https://amiac-rediseno.netlify.app/ | tr -d '\r' | grep -qi '^x-robots-tag: noindex'   # expect: exit 0
 test "$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2)" = 200   # expect: exit 0
-curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\r' | grep -i '^cache-control:' | grep -q 'max-age=31536000, immutable'   # expect: exit 0
-curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\r' | grep -i '^cache-control:' | grep -c 3600 | grep -qx 0   # expect: exit 0: ninguna regla de 3600 se combinó con la de fuentes
+curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\r' | grep -i '^cache-control:' | grep -Eq 'max-age=31536000, ?immutable'   # expect: exit 0
+curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\r' | grep -i '^cache-control:' | grep -Ec 'max-age=3600([^0-9]|$)' | grep -qx 0   # expect: exit 0: ninguna regla de 3600 se combinó con la de fuentes
 ```
 
 **Checkpoint**
@@ -596,7 +596,7 @@ test "$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.ap
 test "$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/aviso-privacidad.html)" = 200   # expect: exit 0
 curl -s https://amiac-rediseno.netlify.app/ | grep -q 'form-name'        # expect: exit 0
 npx --yes netlify-cli@27.22.0 api listSiteForms --data '{"site_id":"ff6ef1e8-1a63-49e1-99bd-94099e3534ae"}' | grep -q '"boletin"'   # expect: exit 0
-curl -sI https://amiac-rediseno.netlify.app/assets/css/styles.css | tr -d '\r' | grep -i '^cache-control:' | grep -q 'max-age=3600, must-revalidate'   # expect: exit 0
+curl -sI https://amiac-rediseno.netlify.app/assets/css/styles.css | tr -d '\r' | grep -i '^cache-control:' | grep -Eq 'max-age=3600, ?must-revalidate'   # expect: exit 0
 grep -qF '(paso 14 del' PLAN.md                                          # expect: exit 0
 ```
 

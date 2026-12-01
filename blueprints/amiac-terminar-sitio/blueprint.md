@@ -1972,8 +1972,8 @@ proyecto de Netlify (queda en la lista de lanzamiento, §12).
 test "$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/)" = 200   # expect: exit 0
 curl -sI https://amiac-rediseno.netlify.app/ | tr -d '\r' | grep -qi '^x-robots-tag: noindex'   # expect: exit 0
 test "$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2)" = 200   # expect: exit 0
-curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\r' | grep -i '^cache-control:' | grep -q 'max-age=31536000, immutable'   # expect: exit 0
-curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\r' | grep -i '^cache-control:' | grep -c 3600 | grep -qx 0   # expect: exit 0: ninguna regla de 3600 se combinó con la de fuentes
+curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\r' | grep -i '^cache-control:' | grep -Eq 'max-age=31536000, ?immutable'   # expect: exit 0
+curl -sI https://amiac-rediseno.netlify.app/assets/fonts/inter-latin-400-normal.woff2 | tr -d '\r' | grep -i '^cache-control:' | grep -Ec 'max-age=3600([^0-9]|$)' | grep -qx 0   # expect: exit 0: ninguna regla de 3600 se combinó con la de fuentes
 ```
 
 **Checkpoint**
@@ -2046,7 +2046,7 @@ test "$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.ap
 test "$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/aviso-privacidad.html)" = 200   # expect: exit 0
 curl -s https://amiac-rediseno.netlify.app/ | grep -q 'form-name'        # expect: exit 0
 npx --yes netlify-cli@27.22.0 api listSiteForms --data '{"site_id":"ff6ef1e8-1a63-49e1-99bd-94099e3534ae"}' | grep -q '"boletin"'   # expect: exit 0
-curl -sI https://amiac-rediseno.netlify.app/assets/css/styles.css | tr -d '\r' | grep -i '^cache-control:' | grep -q 'max-age=3600, must-revalidate'   # expect: exit 0
+curl -sI https://amiac-rediseno.netlify.app/assets/css/styles.css | tr -d '\r' | grep -i '^cache-control:' | grep -Eq 'max-age=3600, ?must-revalidate'   # expect: exit 0
 grep -qF '(paso 14 del' PLAN.md                                          # expect: exit 0
 ```
 
@@ -3825,6 +3825,7 @@ git ls-files --error-unmatch blueprints/amiac-terminar-sitio/blueprint.md && { g
 | 19 | Commits vacíos (`--allow-empty`) en los Checkpoints de los pasos 12 y 13 | Hacer que esos pasos editen un archivo | No cambian archivos del repo; la etiqueta igual debe existir para el rollback y para §20.1 | Nunca |
 | 20 | Sin CSP | `Content-Security-Policy` estricta | Exigiría quitar los `style=""` en línea del HTML existente; fuera del delta | Lanzamiento en el dominio definitivo |
 | 21 | Borrar de `public/img` los jpg/jpeg/png originales tras generar sus `.webp`, y límite de `public/` en 130 MB (paso 11) | Límite de 100 MB con todo dentro; PDF enlazados a amiac.org | Decisión del usuario el 2026-11-30: tras importar, `public/` pesaba ~170 MB (≈111 MB de PDF en `uploads/`, ≈51 MB de originales que el sitio ya no pide porque `meta.webp` es `true`). Sin originales queda en ~123 MB con todos los PDF propios. `verificar html` acepta el `.webp` hermano cuando `meta.webp` es `true` | Se comprimen los PDF o se mueven a almacenamiento externo |
+| 22 | Los gates en vivo de Cache-Control aceptan la coma con o sin espacio (`grep -Eq 'max-age=31536000, ?immutable'`) y buscan `max-age=3600` como valor completo | Comparar el texto literal con ", " y contar `3600` como subcadena | En el deploy del 2026-11-30 Netlify sirvió `public,max-age=31536000,immutable` (sin espacios) y `31536000` contiene `3600`: los gates originales fallaban con la cabecera correcta | Netlify vuelva a servir las cabeceras con espacios (el patrón nuevo acepta ambas) |
 
 ### 20.4 What to build next
 
