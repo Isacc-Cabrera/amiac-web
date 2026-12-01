@@ -22,7 +22,11 @@
       <p data-proximo-fecha>Próximamente</p>
       <a class="btn btn-primario" href="index.html#contacto">Quiero recibir la invitación</a>
     </div>
-    <div class="visual"><div class="panel" style="display:flex;align-items:center;justify-content:center;min-height:320px;background:var(--fondo);border:0"><img src="assets/img/emblema.png" alt="Emblema del 50 aniversario de la AMIAC, 1976-2026" width="1160" height="755"></div></div>
+    <div class="visual"><div class="panel" style="display:flex;align-items:center;justify-content:center;min-height:320px;background:var(--fondo);border:0"><picture>
+  <source type="image/avif" srcset="assets/img/emblema-640.avif 640w, assets/img/emblema.avif 1160w" sizes="(max-width: 960px) 100vw, 560px">
+  <source type="image/webp" srcset="assets/img/emblema-640.webp 640w, assets/img/emblema.webp 1160w" sizes="(max-width: 960px) 100vw, 560px">
+  <img src="assets/img/emblema.png" alt="Emblema del 50 aniversario de la AMIAC, 1976-2026" width="1160" height="755" loading="lazy" decoding="async">
+</picture></div></div>
   </div>
 </section>
 
@@ -49,7 +53,7 @@
 </section>
 
 </main>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

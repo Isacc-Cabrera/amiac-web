@@ -26,7 +26,11 @@
       </div>
     </div>
     <div class="visual">
-      <img src="assets/img/mapa.jpg" alt="Ilustración de México conectado por redes digitales" width="1072" height="864">
+      <picture>
+        <source type="image/avif" srcset="assets/img/mapa-640.avif 640w, assets/img/mapa.avif 1072w" sizes="(max-width: 960px) 100vw, 560px">
+        <source type="image/webp" srcset="assets/img/mapa-640.webp 640w, assets/img/mapa.webp 1072w" sizes="(max-width: 960px) 100vw, 560px">
+        <img src="assets/img/mapa.jpg" alt="Ilustración de México conectado por redes digitales" width="1072" height="864" fetchpriority="high">
+      </picture>
       <div class="flotante">
         <div><span class="ceja" style="font-size:12px">Próximo evento</span><strong data-proximo-titulo>Sesión mensual AMIAC</strong><span class="tenue" style="font-size:14px" data-proximo-fecha>Próximamente</span></div>
         <a class="btn btn-acento btn-chico" href="eventos.html">Más información</a>
@@ -61,7 +65,11 @@
 </section>
 
 <section class="contenedor seccion dos" style="align-items:center">
-  <div class="panel" style="display:flex;align-items:center;justify-content:center;min-height:340px"><img src="assets/img/emblema.png" alt="Emblema del 50 aniversario de la AMIAC, 1976-2026" width="1160" height="755"></div>
+  <div class="panel" style="display:flex;align-items:center;justify-content:center;min-height:340px"><picture>
+  <source type="image/avif" srcset="assets/img/emblema-640.avif 640w, assets/img/emblema.avif 1160w" sizes="(max-width: 960px) 100vw, 560px">
+  <source type="image/webp" srcset="assets/img/emblema-640.webp 640w, assets/img/emblema.webp 1160w" sizes="(max-width: 960px) 100vw, 560px">
+  <img src="assets/img/emblema.png" alt="Emblema del 50 aniversario de la AMIAC, 1976-2026" width="1160" height="755" loading="lazy" decoding="async">
+</picture></div>
   <div class="pila" style="gap:18px">
     <span class="ceja">¿Quiénes somos?</span>
     <h2>Una Academia que privilegia la calidad sobre la cantidad</h2>
@@ -133,7 +141,7 @@
 </section>
 
 </main>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
