@@ -16,6 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { versionesActuales } from "./versionar.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -291,7 +292,13 @@ function grupoHtml(f) {
     if (!/<meta\s+name="robots"\s+content="noindex"\s*\/?>/i.test(html)) f(`${pagina}: falta <meta name="robots" content="noindex">`);
     const body = etiquetas(html, "body")[0];
     if (!body || body.attrs["data-page"] !== dataPage) f(`${pagina}: <body data-page> debe ser "${dataPage}"`);
-    const scripts = etiquetas(html, "script").map((s) => s.attrs.src || "");
+    const scripts = etiquetas(html, "script").map((s) => (s.attrs.src || "").split("?")[0]);
+    /* Versión por contenido: cada enlace a styles.css, data.js y site.js lleva ?v=<hash actual> (scripts/versionar.mjs). */
+    for (const [ruta, v] of Object.entries(versionesActuales())) {
+      const usado = [...html.matchAll(new RegExp('(?:href|src)="' + ruta.replace(/[.]/g, "\\.") + '(\\?v=[0-9a-f]+)?"', "g"))];
+      if (!usado.length) continue;
+      if (usado.some((m) => m[1] !== "?v=" + v)) f(`${pagina}: ${ruta} sin ?v=${v} (corre node scripts/versionar.mjs)`);
+    }
     const iDatos = scripts.indexOf("assets/js/data.js");
     const iSitio = scripts.indexOf("assets/js/site.js");
     if (iDatos < 0 || iSitio < 0 || iDatos > iSitio) f(`${pagina}: debe cargar assets/js/data.js antes que assets/js/site.js`);
@@ -449,7 +456,7 @@ function grupoImagenes(f) {
   for (const pagina of Object.keys(PAGINAS)) {
     const html = leer("public/" + pagina);
     for (const src of ["assets/js/data.js", "assets/js/site.js"]) {
-      const s = etiquetas(html, "script").find((x) => x.attrs.src === src);
+      const s = etiquetas(html, "script").find((x) => (x.attrs.src || "").split("?")[0] === src);
       if (!s || !("defer" in s.attrs)) f(`${pagina}: <script src="${src}"> debe llevar defer`);
     }
   }

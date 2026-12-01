@@ -47,8 +47,12 @@ El contenido vive en `public/assets/js/data.js` y no se edita a mano. Los videos
 
 ## Publicar
 
-Con sesión de Netlify (`npx --yes netlify-cli@27.22.0 login`):
+Con sesión de Netlify (`npx --yes netlify-cli@27.22.0 login`). Primero actualiza la versión de CSS y JS
+(`?v=<hash>` en las 5 páginas) para que los navegadores no usen la copia vieja de su caché;
+`npm run verificar` falla si se te olvidó:
 
 ```
+node scripts/versionar.mjs
+npm run verificar
 npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir public --site ff6ef1e8-1a63-49e1-99bd-94099e3534ae --message "Actualización del sitio"
 ```

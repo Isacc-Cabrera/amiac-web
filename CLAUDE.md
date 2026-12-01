@@ -20,6 +20,7 @@ Todos desde la raíz del repo, en Git Bash. Node ≥ 22.13 (`.nvmrc` = 24).
 | WebP de medios importados | `node scripts/optimizar-imagenes.mjs --importadas` |
 | AVIF/WebP de mapa y emblema | `node scripts/optimizar-imagenes.mjs --estaticas` |
 | Copiar fuentes woff2 | `node scripts/copiar-fuentes.mjs` |
+| Versión de CSS y JS (`?v=<hash>`) | `node scripts/versionar.mjs` — córrelo tras cambiar styles.css, site.js o data.js; `verificar html` falla si quedó viejo |
 | Publicar (solo con permiso) | `npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir public --site ff6ef1e8-1a63-49e1-99bd-94099e3534ae --message "Publicación del sitio AMIAC"` |
 
 `scripts/copiar-fuentes.mjs` y `scripts/optimizar-imagenes.mjs` los crean los pasos 5 y 6 del bundle;
