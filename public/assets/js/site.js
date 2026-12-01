@@ -24,6 +24,21 @@
     return e;
   }
   function vaciar(e) { while (e && e.firstChild) e.removeChild(e.firstChild); return e; }
+  /* Contenedor listo: quita los esqueletos del HTML estático y avisa que terminó de cargar. */
+  function listo(caja) {
+    if (!caja) return caja;
+    var restos = caja.querySelectorAll("[data-esqueleto]");
+    for (var i = 0; i < restos.length; i++) restos[i].parentNode.removeChild(restos[i]);
+    caja.setAttribute("aria-busy", "false");
+    return caja;
+  }
+  /* Red de seguridad al terminar la página: no queda ningún esqueleto ni aria-busy="true" fuera de botones. */
+  function listosTodos() {
+    var restos = document.querySelectorAll("[data-esqueleto]");
+    for (var i = 0; i < restos.length; i++) if (restos[i].parentNode) restos[i].parentNode.removeChild(restos[i]);
+    var ocupados = document.querySelectorAll('[aria-busy="true"]');
+    for (var j = 0; j < ocupados.length; j++) if (ocupados[j].tagName !== "BUTTON") ocupados[j].setAttribute("aria-busy", "false");
+  }
   function media(ruta) {
     if (!ruta) return "";
     if (/^https?:/i.test(ruta)) return ruta;
@@ -40,12 +55,16 @@
     return ((w[0] || "").charAt(0) + (w[1] || "").charAt(0)).toUpperCase();
   }
   function normal(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
-  /* Imagen con respaldo: si no carga, queda lo que ya había en el contenedor (iniciales o texto). */
+  /* Imagen con respaldo: mientras carga, la caja brilla (clase "cargando"); al cargar entra con fundido;
+     si falla, queda lo que ya había en la caja (iniciales o logo). */
   function conImagen(caja, ruta, alt) {
     if (!ruta) return caja;
     var img = new Image();
     img.alt = alt || "";
-    img.onload = function () { vaciar(caja).appendChild(img); };
+    img.decoding = "async";
+    caja.classList.add("cargando");
+    img.onload = function () { caja.classList.remove("cargando"); img.className = "entra"; vaciar(caja).appendChild(img); };
+    img.onerror = function () { caja.classList.remove("cargando"); };
     img.src = media(ruta);
     return caja;
   }
@@ -90,7 +109,11 @@
       h("div", { class: "contenedor legal" }, h("span", { text: "© " + new Date().getFullYear() + " Academia Mexicana de Informática, A.C. Todos los derechos reservados." }), h("a", { href: "aviso-privacidad.html", text: "Aviso de Privacidad" }))));
 
     document.querySelectorAll("img[data-media]").forEach(function (img) {
-      img.addEventListener("error", function () { img.hidden = true; });
+      var marco = img.parentNode;
+      img.decoding = "async";
+      marco.classList.add("cargando");
+      img.addEventListener("load", function () { marco.classList.remove("cargando"); img.classList.add("entra"); });
+      img.addEventListener("error", function () { marco.classList.remove("cargando"); img.hidden = true; });
       img.src = media(img.getAttribute("data-media"));
     });
   }
@@ -112,7 +135,7 @@
     var c = h("div", { class: "pila", style: "align-items:stretch" }, h("span", { class: "pildora", style: "align-self:flex-start", text: f.largo }), h("h2", { text: ev.titulo }));
     if (ev.youtube) c.appendChild(h("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(ev.youtube), title: "Video: " + ev.titulo, allow: "encrypted-media; picture-in-picture", allowfullscreen: "" }));
     else if (ev.video) c.appendChild(h("video", { controls: "", preload: "none", poster: media(ev.imagen) || null, src: media(ev.video) }));
-    else if (ev.imagen) { var cartel = h("img", { class: "cartel", alt: "Cartel del evento" }); cartel.onerror = function () { cartel.hidden = true; }; cartel.src = media(ev.imagen); c.appendChild(cartel); }
+    else if (ev.imagen) { var cartel = h("img", { class: "cartel cargando", alt: "Cartel del evento", decoding: "async" }); cartel.onload = function () { cartel.classList.remove("cargando"); cartel.classList.add("entra"); }; cartel.onerror = function () { cartel.hidden = true; }; cartel.src = media(ev.imagen); c.appendChild(cartel); }
     if (ev.resenia) c.appendChild(h("p", { class: "resenia", text: ev.resenia }));
     if ((ev.expositores || []).length) {
       c.appendChild(h("h3", { text: "Expositores" }));
@@ -124,7 +147,7 @@
     var fotos = (ev.fotos || []).filter(function (x) { return x !== ev.imagen; });
     if (fotos.length) {
       var g = h("div", { class: "galeria" });
-      fotos.forEach(function (x) { var i = h("img", { alt: "Fotografía del evento", loading: "lazy" }); i.onerror = function () { i.hidden = true; }; i.src = media(x); g.appendChild(i); });
+      fotos.forEach(function (x) { var i = h("img", { class: "cargando", alt: "Fotografía del evento", loading: "lazy", decoding: "async" }); i.onload = function () { i.classList.remove("cargando"); i.classList.add("entra"); }; i.onerror = function () { i.hidden = true; }; i.src = media(x); g.appendChild(i); });
       c.appendChild(h("h3", { text: "Galería" })); c.appendChild(g);
     }
     dialogo(c);
@@ -170,33 +193,34 @@
     var ev = D.eventos || [], mi = D.miembros || [];
     var maxNum = mi.reduce(function (a, m) { return Math.max(a, m.num || 0); }, 0);
     var cifras = [["1976", "Año de fundación"], [String(new Date().getFullYear() - 1976), "Años de trayectoria"], [String(maxNum), "Números de académico otorgados"], [String((D.presidencias || []).length), "Presidencias desde su fundación"]];
-    var cc = vaciar($("#cifras"));
+    var cc = listo(vaciar($("#cifras")));
     cifras.forEach(function (c) { cc.appendChild(h("div", { class: "cifra" }, h("strong", { text: c[0] }), h("span", { text: c[1] }))); });
 
-    var er = vaciar($("#eventos-recientes"));
+    var er = listo(vaciar($("#eventos-recientes")));
     ev.slice(0, 4).forEach(function (e, i) { er.appendChild(tarjetaEvento(e, i === 0 ? "Más reciente" : null)); });
 
-    var tm = vaciar($("#temas"));
+    var tm = listo(vaciar($("#temas")));
     Object.keys(TEMAS).forEach(function (k) {
       var n = ev.filter(function (e) { return TEMAS[k][1].test(normal(e.titulo)); }).length;
       tm.appendChild(h("a", { class: "tema", href: "eventos.html?tema=" + k }, h("strong", { text: TEMAS[k][0] }), h("span", { text: n + (n === 1 ? " sesión" : " sesiones") })));
     });
 
-    var mr = vaciar($("#miembros-recientes"));
+    var mr = listo(vaciar($("#miembros-recientes")));
     mi.slice(0, 6).forEach(function (m) {
       mr.appendChild(h("a", { class: "tarjeta persona", href: "comunidad.html?m=" + m.num + "#directorio" }, avatar(m.nombre, m.foto), h("strong", { text: m.nombre }), h("span", { class: "dato", text: "Núm. " + m.num })));
     });
 
-    var pubs = vaciar($("#pubs"));
+    var pubs = listo(vaciar($("#pubs")));
     ((D.documentos || {}).publicaciones || []).forEach(function (g) {
       var d = (g.items || [])[0]; if (!d) return;
       pubs.appendChild(h("div", { class: "documento" }, h("span", null, h("span", { style: "display:block" }, h("small", { class: "tenue", style: "display:block;font-weight:600", text: g.grupo }), d.titulo)), h("a", { class: "enlace", href: media(d.url), target: "_blank", rel: "noopener", text: "Consultar", "aria-label": "Consultar " + d.titulo })));
     });
 
     var conVideo = ev.filter(function (e) { return e.video || e.youtube; })[0];
-    var vd = $("#video-destacado");
+    var vd = listo(vaciar($("#video-destacado")));
+    if (!conVideo && vd) vd.appendChild(h("p", { class: "vacio", text: "Aún no hay grabaciones disponibles." }));
     if (conVideo && vd) {
-      vaciar(vd).appendChild(h("button", { class: "tarjeta evento-tarjeta", type: "button", style: "width:100%", onclick: function () { abrirEvento(conVideo); } },
+      vd.appendChild(h("button", { class: "tarjeta evento-tarjeta", type: "button", style: "width:100%", onclick: function () { abrirEvento(conVideo); } },
         conImagen(h("div", { class: "imagen", style: "height:230px" }), conVideo.imagen, ""),
         h("div", { class: "cuerpo" }, h("span", { class: "pildora pildora-acento", text: "Ver grabación" }), h("h3", { text: conVideo.titulo }), h("span", { class: "tenue", text: "Sesión del " + fecha(conVideo.fecha).largo }))));
     }
@@ -207,7 +231,7 @@
     var c = $("#contacto-correo");
     if (c && correo) { c.textContent = correo; c.href = "mailto:" + correo; }
     var r = $("#redes");
-    if (r) Object.keys(meta.redes || {}).forEach(function (k) { r.appendChild(h("a", { class: "btn btn-borde btn-chico", href: meta.redes[k], rel: "noopener", text: k })); });
+    if (r) { vaciar(r); Object.keys(meta.redes || {}).forEach(function (k) { r.appendChild(h("a", { class: "btn btn-borde btn-chico", href: meta.redes[k], rel: "noopener", text: k })); }); listo(r); }
     var f = $("#boletin");
     if (f) f.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -217,17 +241,17 @@
 
   /* ---------- La Academia ---------- */
   function academia() {
-    var l = vaciar($("#linea-lista")), pres = D.presidencias || [];
+    var l = listo(vaciar($("#linea-lista"))), pres = D.presidencias || [];
     pres.forEach(function (p, i) { l.appendChild(h("li", { class: i === pres.length - 1 ? "actual" : null }, h("strong", { text: p.periodo }), p.nombre)); });
     var docs = D.documentos || {};
-    var e = vaciar($("#estatutos-docs")); (docs.estatutos || []).forEach(function (g) { e.appendChild(grupoDocs(g)); });
-    var p = vaciar($("#publicaciones-docs")); (docs.publicaciones || []).forEach(function (g) { p.appendChild(grupoDocs(g)); });
+    var e = listo(vaciar($("#estatutos-docs"))); (docs.estatutos || []).forEach(function (g) { e.appendChild(grupoDocs(g)); });
+    var p = listo(vaciar($("#publicaciones-docs"))); (docs.publicaciones || []).forEach(function (g) { p.appendChild(grupoDocs(g)); });
   }
 
   /* ---------- Comunidad ---------- */
   function comunidad() {
     var consejos = D.consejos || {}, directivo = consejos.directivo || [];
-    var tabs = vaciar($("#periodos")), lista = $("#directivo-lista");
+    var tabs = listo(vaciar($("#periodos"))), lista = listo(vaciar($("#directivo-lista")));
     function verPeriodo(i) {
       [].forEach.call(tabs.children, function (b, j) { b.setAttribute("aria-pressed", String(i === j)); });
       vaciar(lista);
@@ -238,13 +262,13 @@
     directivo.forEach(function (c, i) { tabs.appendChild(h("button", { class: "btn btn-borde btn-chico", type: "button", text: c.periodo, onclick: function () { verPeriodo(i); } })); });
     if (directivo.length) verPeriodo(0);
 
-    var as = vaciar($("#asesor-lista"));
+    var as = listo(vaciar($("#asesor-lista")));
     (consejos.asesor || []).forEach(function (p) {
       as.appendChild(h("button", { class: "asesor", type: "button", onclick: function () { abrirPersona(p); } }, avatar(p.nombre, p.foto, "avatar-chico"), h("span", null, h("span", { class: "cargo", text: p.cargo }), h("strong", { text: p.nombre }))));
     });
 
     var todos = D.miembros || [], estado = { q: "", orden: "reciente", n: 24, sel: null };
-    var rej = $("#miembros"), mas = $("#mas"), cuenta = $("#cuenta-m"), ficha = $("#ficha");
+    var rej = listo(vaciar($("#miembros"))), mas = $("#mas"), cuenta = listo(vaciar($("#cuenta-m"))), ficha = listo(vaciar($("#ficha")));
     function verFicha(m) {
       estado.sel = m.num;
       vaciar(ficha);
@@ -284,16 +308,20 @@
   function eventos() {
     proximo();
     var ev = D.eventos || [], ult = ev[0];
+    var uImg = listo(vaciar($("#ultimo-imagen"))), uTit = listo(vaciar($("#ultimo-titulo"))), uFec = listo(vaciar($("#ultimo-fecha")));
     if (ult) {
-      $("#ultimo-titulo").textContent = ult.titulo;
-      $("#ultimo-fecha").textContent = fecha(ult.fecha).largo;
-      conImagen($("#ultimo-imagen"), ult.imagen, "Cartel de " + ult.titulo);
+      uTit.textContent = ult.titulo;
+      uFec.textContent = fecha(ult.fecha).largo;
+      conImagen(uImg, ult.imagen, "Cartel de " + ult.titulo);
       $("#ultimo-btn").addEventListener("click", function () { abrirEvento(ult); });
+    } else {
+      uTit.textContent = "Aún no hay eventos registrados.";
+      $("#ultimo-btn").hidden = true;
     }
     var params = new URLSearchParams(location.search);
     var estado = { anio: "", tema: TEMAS[params.get("tema")] ? params.get("tema") : "", video: false, q: params.get("q") || "" };
     var anios = ev.map(function (e) { return fecha(e.fecha).anio; }).filter(function (a, i, x) { return a && x.indexOf(a) === i; });
-    var fa = $("#filtro-anios"), ft = $("#filtro-temas"), lista = $("#eventos-lista"), cuenta = $("#cuenta-ev"), buscar = $("#buscar-ev");
+    var fa = listo(vaciar($("#filtro-anios"))), ft = listo(vaciar($("#filtro-temas"))), lista = listo(vaciar($("#eventos-lista"))), cuenta = listo(vaciar($("#cuenta-ev"))), buscar = $("#buscar-ev");
     buscar.value = estado.q;
     function chip(texto, activo, alPulsar) { return h("button", { class: "btn btn-borde btn-chico", type: "button", "aria-pressed": String(activo), text: texto, onclick: alPulsar }); }
     function pintar() {
@@ -323,12 +351,14 @@
   }
 
   function aviso() {
-    var t = D.avisoPrivacidad || [], caja = $("#aviso-texto");
-    if (!t.length || !caja) return;
-    vaciar(caja);
-    t.forEach(function (p) { caja.appendChild(h("p", { text: p })); });
+    var t = D.avisoPrivacidad || [], caja = listo(vaciar($("#aviso-texto")));
+    if (!caja) return;
+    if (t.length) { t.forEach(function (p) { caja.appendChild(h("p", { text: p })); }); return; }
+    caja.appendChild(h("p", { text: "El Aviso de Privacidad vigente de la Academia Mexicana de Informática, A.C. puede consultarse en el sitio oficial." }));
+    caja.appendChild(h("p", null, h("a", { class: "btn btn-primario", href: "https://amiac.org/aviso-privacidad.html", rel: "noopener", text: "Consultar el Aviso de Privacidad" })));
   }
 
   armazon();
   ({ inicio: inicio, academia: academia, comunidad: comunidad, eventos: eventos, aviso: aviso }[pagina] || function () {})();
+  listosTodos();
 })();
