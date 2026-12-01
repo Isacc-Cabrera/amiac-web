@@ -1,9 +1,10 @@
 # Sitio estático: no hay paso de build. Netlify publica la carpeta public/ tal cual.
+# El deploy se hace con `netlify deploy --no-build --dir public` (no hay repositorio conectado).
 [build]
   publish = "public"
 
 # Vista previa: evita que los buscadores indexen este sitio mientras amiac.org siga siendo el oficial.
-# Al publicar en el dominio definitivo, quitar este bloque y el <meta name="robots"> de cada página.
+# Al publicar en el dominio definitivo, quitar X-Robots-Tag de este bloque y el <meta name="robots"> de cada página.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -11,7 +12,31 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# Caché. Netlify combina los valores de TODAS las reglas que coinciden con una ruta, por eso no hay
+# una regla amplia "/assets/*": cada carpeta declara su propio Cache-Control una sola vez.
+# Fuentes e imágenes no cambian de contenido sin cambiar de nombre: un año e immutable.
 [[headers]]
-  for = "/assets/*"
+  for = "/assets/fonts/*"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# CSS y JS conservan su nombre entre versiones: una hora y revalidar.
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
