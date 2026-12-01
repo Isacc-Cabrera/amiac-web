@@ -22,17 +22,33 @@ netlify.toml               publish = "public", cabeceras
 PLAN.md                    Pasos pendientes para publicar
 ```
 
-## Ver en local
+## Comandos
+
+Desde la raíz del repo (Node ≥ 22.13; en Windows, Git Bash):
 
 ```
-npx serve public        # o: python -m http.server 8080 --directory public
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install   # herramientas: sharp, @fontsource, playwright
+npm run servir                                   # sitio en http://127.0.0.1:4173/
+npm run verificar                                # verificación estática completa (sale 0 si todo OK)
+npm run probar                                   # 5 páginas en Chrome, móvil y escritorio
+node scripts/probar-navegador.mjs --boletin      # además, el envío del boletín
 ```
 
 ## Actualizar contenido
 
 ```
-node scripts/importar-contenido.mjs --descargar
+node scripts/importar-contenido.mjs --descargar   # trae académicos, eventos, fotos y PDF de amiac.org
+node scripts/optimizar-imagenes.mjs --importadas  # .webp de cada foto nueva y meta.webp = true
+node scripts/verificar.mjs html contenido medios presupuesto
 ```
 
-El contenido vive en `public/assets/js/data.js`. `meta.mediaBase` indica de dónde se leen imágenes y PDF:
-`https://amiac.org/` (se leen del sitio actual) o vacío (están copiados en `public/`).
+El contenido vive en `public/assets/js/data.js` y no se edita a mano. Los videos siguen en
+`https://amiac.org/multimediaEventos/`.
+
+## Publicar
+
+Con sesión de Netlify (`npx --yes netlify-cli@27.22.0 login`):
+
+```
+npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir public --site ff6ef1e8-1a63-49e1-99bd-94099e3534ae --message "Actualización del sitio"
+```

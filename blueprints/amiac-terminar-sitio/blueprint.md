@@ -1842,7 +1842,7 @@ npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir public --site ff6ef
 
 - [ ] WHEN `node scripts/verificar.mjs todo` corre THE SYSTEM SHALL imprimir `OK` para html, tokens, estados, esqueletos, fuentes, imagenes, boletin, cabeceras, contenido, medios y presupuesto, y salir 0.
 - [ ] WHEN `node scripts/probar-navegador.mjs --boletin` corre THE SYSTEM SHALL salir 0.
-- [ ] WHEN `du -sk public` corre THE SYSTEM SHALL reportar menos de 100000 KB.
+- [ ] WHEN `du -sk public` corre THE SYSTEM SHALL reportar menos de 130000 KB.
 - [ ] WHEN `grep` busca `npm run verificar`, `npm run probar` y `optimizar-imagenes.mjs --importadas` en README.md THE SYSTEM SHALL encontrar los tres.
 - [ ] WHEN `node --check public/assets/js/site.js` corre THE SYSTEM SHALL salir 0.
 
@@ -1852,7 +1852,7 @@ npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir public --site ff6ef
 node scripts/verificar.mjs todo                           # expect: una línea OK por grupo, ninguna FALLA; exit 0
 node --check public/assets/js/site.js                     # expect: sin salida; exit 0
 node scripts/probar-navegador.mjs --boletin               # expect: ninguna FALLA; exit 0
-du -sk public | awk '$1 < 100000 {ok=1} END {exit !ok}'   # expect: exit 0 si public/ pesa menos de ~100 MB
+du -sk public | awk '$1 < 130000 {ok=1} END {exit !ok}'   # expect: exit 0 si public/ pesa menos de ~130 MB
 grep -q 'npm run verificar' README.md                     # expect: exit 0
 grep -q 'npm run probar' README.md                        # expect: exit 0
 grep -q 'optimizar-imagenes.mjs --importadas' README.md   # expect: exit 0
@@ -3737,7 +3737,7 @@ PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci                                  # exp
 node scripts/verificar.mjs todo                                            # expect: una línea OK por grupo, ninguna FALLA; exit 0
 node --check public/assets/js/site.js                                      # expect: exit 0
 node scripts/probar-navegador.mjs --boletin                                # expect: ninguna FALLA; exit 0
-du -sk public | awk '$1 < 100000 {ok=1} END {exit !ok}'                    # expect: exit 0 (public/ < ~100 MB)
+du -sk public | awk '$1 < 130000 {ok=1} END {exit !ok}'                    # expect: exit 0 (public/ < ~130 MB)
 test "$(curl -s -o /dev/null -w '%{http_code}' https://amiac-rediseno.netlify.app/)" = 200        # expect: exit 0 (el artefacto publicado corre)
 curl -sI https://amiac-rediseno.netlify.app/ | tr -d '\r' | grep -qi '^x-robots-tag: noindex'     # expect: exit 0
 npx --yes netlify-cli@27.22.0 api listSiteForms --data '{"site_id":"ff6ef1e8-1a63-49e1-99bd-94099e3534ae"}' | grep -q '"boletin"'   # expect: exit 0
@@ -3824,6 +3824,7 @@ git ls-files --error-unmatch blueprints/amiac-terminar-sitio/blueprint.md && { g
 | 18 | Verify del paso 12 con la cuenta personal activa; el regreso a `isacc-otium` va en el Checkpoint | Regresar la cuenta al final del Do | El repo es privado: con `isacc-otium` activa, `gh repo view` y `git ls-remote` no lo ven | Se use un token explícito por comando |
 | 19 | Commits vacíos (`--allow-empty`) en los Checkpoints de los pasos 12 y 13 | Hacer que esos pasos editen un archivo | No cambian archivos del repo; la etiqueta igual debe existir para el rollback y para §20.1 | Nunca |
 | 20 | Sin CSP | `Content-Security-Policy` estricta | Exigiría quitar los `style=""` en línea del HTML existente; fuera del delta | Lanzamiento en el dominio definitivo |
+| 21 | Borrar de `public/img` los jpg/jpeg/png originales tras generar sus `.webp`, y límite de `public/` en 130 MB (paso 11) | Límite de 100 MB con todo dentro; PDF enlazados a amiac.org | Decisión del usuario el 2026-11-30: tras importar, `public/` pesaba ~170 MB (≈111 MB de PDF en `uploads/`, ≈51 MB de originales que el sitio ya no pide porque `meta.webp` es `true`). Sin originales queda en ~123 MB con todos los PDF propios. `verificar html` acepta el `.webp` hermano cuando `meta.webp` es `true` | Se comprimen los PDF o se mueven a almacenamiento externo |
 
 ### 20.4 What to build next
 

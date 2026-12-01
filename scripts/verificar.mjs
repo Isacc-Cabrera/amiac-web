@@ -205,7 +205,12 @@ function rutasDeMedios(D) {
   return [...new Set(r)];
 }
 function revisarMedios(f, D) {
-  for (const ruta of rutasDeMedios(D)) if (!existe("public/" + ruta)) f(`medio referenciado inexistente: public/${ruta}`);
+  const webp = (D.meta || {}).webp === true;
+  for (let ruta of rutasDeMedios(D)) {
+    /* Con meta.webp el sitio sirve el .webp hermano y los originales jpg/png pueden no estar en disco (decisión del usuario, paso 11). */
+    if (webp && /^img\//.test(ruta) && /\.(jpe?g|png)$/i.test(ruta)) ruta = ruta.replace(/\.(jpe?g|png)$/i, ".webp");
+    if (!existe("public/" + ruta)) f(`medio referenciado inexistente: public/${ruta}`);
+  }
 }
 function recorrer(dirRel) {
   if (!existe(dirRel)) return [];

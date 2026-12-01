@@ -386,7 +386,7 @@ Copiado tal cual del arreglo `acceptance` de esta tarea en `tasks.json`. Cada un
 
 1. **WHEN** `node scripts/verificar.mjs todo` corre **THE SYSTEM SHALL** imprimir `OK` para html, tokens, estados, esqueletos, fuentes, imagenes, boletin, cabeceras, contenido, medios y presupuesto, y salir 0.
 2. **WHEN** `node scripts/probar-navegador.mjs --boletin` corre **THE SYSTEM SHALL** salir 0.
-3. **WHEN** `du -sk public` corre **THE SYSTEM SHALL** reportar menos de 100000 KB.
+3. **WHEN** `du -sk public` corre **THE SYSTEM SHALL** reportar menos de 130000 KB.
 4. **WHEN** `grep` busca `npm run verificar`, `npm run probar` y `optimizar-imagenes.mjs --importadas` en README.md **THE SYSTEM SHALL** encontrar los tres.
 5. **WHEN** `node --check public/assets/js/site.js` corre **THE SYSTEM SHALL** salir 0.
 
@@ -396,7 +396,7 @@ Copiado tal cual del arreglo `acceptance` de esta tarea en `tasks.json`. Cada un
 node scripts/verificar.mjs todo                           # expect: una línea OK por grupo, ninguna FALLA; exit 0
 node --check public/assets/js/site.js                     # expect: sin salida; exit 0
 node scripts/probar-navegador.mjs --boletin               # expect: ninguna FALLA; exit 0
-du -sk public | awk '$1 < 100000 {ok=1} END {exit !ok}'   # expect: exit 0 si public/ pesa menos de ~100 MB
+du -sk public | awk '$1 < 130000 {ok=1} END {exit !ok}'   # expect: exit 0 si public/ pesa menos de ~130 MB
 grep -q 'npm run verificar' README.md                     # expect: exit 0
 grep -q 'npm run probar' README.md                        # expect: exit 0
 grep -q 'optimizar-imagenes.mjs --importadas' README.md   # expect: exit 0

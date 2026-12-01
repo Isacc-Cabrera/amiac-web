@@ -275,7 +275,7 @@
     "acceptance": [
       "WHEN `node scripts/verificar.mjs todo` corre THE SYSTEM SHALL imprimir `OK` para html, tokens, estados, esqueletos, fuentes, imagenes, boletin, cabeceras, contenido, medios y presupuesto, y salir 0.",
       "WHEN `node scripts/probar-navegador.mjs --boletin` corre THE SYSTEM SHALL salir 0.",
-      "WHEN `du -sk public` corre THE SYSTEM SHALL reportar menos de 100000 KB.",
+      "WHEN `du -sk public` corre THE SYSTEM SHALL reportar menos de 130000 KB.",
       "WHEN `grep` busca `npm run verificar`, `npm run probar` y `optimizar-imagenes.mjs --importadas` en README.md THE SYSTEM SHALL encontrar los tres.",
       "WHEN `node --check public/assets/js/site.js` corre THE SYSTEM SHALL salir 0."
     ],
@@ -283,7 +283,7 @@
       "node scripts/verificar.mjs todo",
       "node --check public/assets/js/site.js",
       "node scripts/probar-navegador.mjs --boletin",
-      "du -sk public | awk '$1 < 100000 {ok=1} END {exit !ok}'",
+      "du -sk public | awk '$1 < 130000 {ok=1} END {exit !ok}'",
       "grep -q 'npm run verificar' README.md",
       "grep -q 'npm run probar' README.md",
       "grep -q 'optimizar-imagenes.mjs --importadas' README.md"
@@ -292,7 +292,7 @@
     "files": [
       "README.md"
     ],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T5",
