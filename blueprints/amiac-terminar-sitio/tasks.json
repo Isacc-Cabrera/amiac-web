@@ -229,7 +229,7 @@
       "public/uploads/**",
       "scripts/importar-contenido.mjs"
     ],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T3",
