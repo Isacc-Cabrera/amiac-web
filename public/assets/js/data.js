@@ -14,7 +14,8 @@ window.AMIAC_DATA = {
    "Instagram": "https://www.instagram.com/amiac_oficial/",
    "LinkedIn": "https://www.linkedin.com/company/amiac-oficial/",
    "X": "https://x.com/amiac_oficial"
-  }
+  },
+  "webp": true
  },
  "proximoEvento": {
   "titulo": "Sesión mensual AMIAC",

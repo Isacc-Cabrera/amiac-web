@@ -42,6 +42,7 @@
   function media(ruta) {
     if (!ruta) return "";
     if (/^https?:/i.test(ruta)) return ruta;
+    if (meta.webp === true && /^img\//.test(ruta) && /\.(jpe?g|png)$/i.test(ruta)) ruta = ruta.replace(/\.(jpe?g|png)$/i, ".webp");
     return (meta.mediaBase || "") + ruta.split("/").map(encodeURIComponent).join("/");
   }
   function fecha(iso) {
