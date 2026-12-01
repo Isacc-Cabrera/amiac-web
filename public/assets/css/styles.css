@@ -46,7 +46,7 @@ body { margin: 0; font-family: var(--cuerpo); font-size: 16px; line-height: 1.55
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--azul); text-decoration: none; }
 a:hover { color: var(--marino); }
-:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--anillo-foco); border-radius: 6px; }
 h1, h2, h3 { font-family: var(--titulos); font-weight: 800; color: var(--marino); line-height: 1.1; margin: 0; }
 h1 { font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.02em; }
 h2 { font-size: clamp(28px, 3.4vw, 40px); }
@@ -74,11 +74,11 @@ p { margin: 0; }
 /* Botones y píldoras */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; text-align: center; }
 .btn-primario { background: var(--marino); color: var(--blanco); }
-.btn-primario:hover { background: var(--marino-2); color: var(--blanco); }
+.btn-primario:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--marino-2); color: var(--blanco); }
 .btn-borde { background: var(--blanco); color: var(--marino); border-color: #b9c4dc; }
-.btn-borde:hover { border-color: var(--marino); }
+.btn-borde:hover:not(:disabled):not([aria-disabled="true"]) { border-color: var(--marino); }
 .btn-acento { background: var(--acento); color: var(--marino); font-weight: 700; }
-.btn-acento:hover { color: var(--marino); filter: brightness(0.95); }
+.btn-acento:hover:not(:disabled):not([aria-disabled="true"]) { color: var(--marino); background: var(--acento-hover); }
 .btn-claro { background: var(--blanco); color: var(--marino); }
 .btn-chico { min-height: 44px; padding: 0 18px; font-size: 14px; }
 .btn[aria-pressed="true"], .btn[aria-selected="true"] { background: var(--marino); color: var(--blanco); border-color: var(--marino); }
@@ -130,7 +130,7 @@ p { margin: 0; }
 
 /* Tarjetas */
 .tarjeta { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 26px; display: flex; flex-direction: column; gap: 10px; color: var(--texto); }
-a.tarjeta:hover, button.tarjeta:hover { border-color: var(--marino); color: var(--texto); }
+a.tarjeta:hover, button.tarjeta:hover:not(:disabled) { border-color: var(--marino); color: var(--texto); transform: translateY(-2px); box-shadow: var(--sombra-2); }
 .tarjeta p, .tarjeta .tenue { font-size: 15px; color: var(--tenue); }
 .icono { width: 44px; height: 44px; border-radius: 14px; background: var(--marino); color: var(--blanco); display: flex; align-items: center; justify-content: center; }
 .panel { background: var(--blanco); border: 1px solid var(--borde); border-radius: 28px; padding: clamp(24px, 3.4vw, 44px); }
@@ -140,7 +140,7 @@ a.tarjeta:hover, button.tarjeta:hover { border-color: var(--marino); color: var(
 .panel-marino .ceja { color: var(--acento); }
 .panel-tinte { background: var(--tinte); border: 0; }
 .tema { padding: 20px 22px; border-radius: 20px; background: var(--marino-2); color: var(--blanco); display: flex; flex-direction: column; gap: 6px; }
-.tema:hover { color: var(--blanco); outline: 2px solid var(--acento); }
+.tema:hover { color: var(--blanco); outline: 2px solid var(--acento); transform: translateY(-2px); box-shadow: var(--sombra-2); }
 .tema strong { font-family: var(--titulos); font-size: 18px; }
 .tema span { font-size: 14px; color: var(--claro); }
 .hito { border-top: 4px solid var(--marino); border-radius: 20px; padding: 22px; }
@@ -178,7 +178,7 @@ a.tarjeta:hover, button.tarjeta:hover { border-color: var(--marino); color: var(
 .persona-fila { flex-direction: row; align-items: center; text-align: left; gap: 14px; padding: 20px; font: inherit; cursor: pointer; }
 .persona-fila .cargo { font-size: 13px; font-weight: 600; color: var(--azul); display: block; }
 .asesor { background: var(--marino-2); border: 0; border-radius: 20px; padding: 18px 20px; color: var(--blanco); display: flex; flex-direction: row; gap: 14px; align-items: center; text-align: left; font: inherit; cursor: pointer; }
-.asesor:hover { outline: 2px solid var(--acento); }
+.asesor:hover { outline: 2px solid var(--acento); transform: translateY(-2px); box-shadow: var(--sombra-2); }
 .asesor .cargo { font-size: 13px; font-weight: 700; color: var(--acento); display: block; }
 .directorio { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
 .directorio .rejilla { flex: 2 1 560px; min-width: 0; --min: 170px; gap: 16px; }
@@ -234,5 +234,21 @@ dialog::backdrop { background: rgba(10, 30, 74, 0.6); }
   .seccion { padding-top: 64px; }
   .cifra strong { font-size: 30px; }
   .persona { padding: 18px 10px; }
+}
+/* Estados de interacción (paso 2) */
+.btn, .tarjeta, .tema, .asesor, .campo input, .campo select { transition: background-color var(--dur) var(--curva), border-color var(--dur) var(--curva), box-shadow var(--dur) var(--curva), transform var(--dur-rapida) var(--curva), opacity var(--dur) var(--curva); }
+.btn:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(1px) scale(.98); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { position: relative; color: transparent !important; pointer-events: none; }
+.btn[aria-busy="true"]::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border: 2px solid var(--marino); border-right-color: transparent; border-radius: 50%; animation: girar 700ms linear infinite; }
+.btn-primario[aria-busy="true"]::after { border-color: var(--blanco); border-right-color: transparent; }
+@keyframes girar { to { transform: rotate(360deg); } }
+a.tarjeta:active, button.tarjeta:active:not(:disabled), .tema:active, .asesor:active { transform: translateY(0); box-shadow: var(--sombra-1); }
+.campo input:hover, .campo select:hover { border-color: var(--marino); }
+.campo input:disabled, .campo select:disabled { opacity: .55; cursor: not-allowed; }
+.campo input:user-invalid, .campo select:user-invalid { border-color: var(--error); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .btn:active:not(:disabled):not([aria-disabled="true"]), a.tarjeta:hover, button.tarjeta:hover:not(:disabled), .tema:hover, .asesor:hover { transform: none; }
 }
 [hidden] { display: none !important; }
