@@ -83,10 +83,15 @@
     NAV.forEach(function (n) { nav.appendChild(h("a", { href: n[0], text: n[1], "aria-current": n[2] && n[2] === pagina ? "page" : null })); });
     nav.appendChild(h("a", { class: "btn btn-primario btn-chico", href: "index.html#contacto", text: "Contacto" }));
     var boton = h("button", { class: "menu-btn", type: "button", "aria-label": "Abrir menú", "aria-expanded": "false", "aria-controls": "nav" });
-    boton.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a1e4a" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-    boton.addEventListener("click", function () {
-      var abierto = nav.classList.toggle("abierto");
-      boton.setAttribute("aria-expanded", String(abierto));
+    boton.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="icono-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="icono-cerrar" d="M6 6l12 12M18 6L6 18"/></svg>';
+    function menu(abrir) {
+      nav.classList.toggle("abierto", abrir);
+      boton.setAttribute("aria-expanded", String(abrir));
+      boton.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+    }
+    boton.addEventListener("click", function () { menu(!nav.classList.contains("abierto")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("abierto")) { menu(false); boton.focus(); }
     });
     var cab = h("header", { class: "cabecera" }, h("div", { class: "contenedor" },
       h("a", { class: "marca", href: "index.html" }, h("img", { src: "assets/img/logo.png", alt: "AMIAC, 50 años" }), h("span", { text: "Academia Mexicana de Informática, A.C." })),
