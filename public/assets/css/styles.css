@@ -16,6 +16,28 @@
   --radio: 24px;
   --titulos: "Manrope", system-ui, sans-serif;
   --cuerpo: "Inter", system-ui, sans-serif;
+  /* Añadidos en el paso 1: estados, foco, elevación, espacio, movimiento y esqueletos */
+  --acento-hover: #e0ad12;
+  --exito: #15803d;
+  --error: #b91c1c;
+  --aviso: #b45309;
+  --anillo-foco: 0 0 0 2px var(--blanco), 0 0 0 4px var(--azul);
+  --sombra-1: 0 1px 2px rgba(10, 30, 74, 0.08);
+  --sombra-2: 0 6px 16px rgba(10, 30, 74, 0.12);
+  --sombra-3: 0 12px 32px rgba(10, 30, 74, 0.16);
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+  --esp-8: 64px;
+  --dur-rapida: 150ms;
+  --dur: 200ms;
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --esqueleto-base: #e8eefb;
+  --esqueleto-brillo: #f4f6fb;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -95,7 +117,7 @@ p { margin: 0; }
 .portada .visual { flex: 1 1 440px; min-width: 0; position: relative; }
 .portada .visual > img { width: 100%; height: 440px; object-fit: cover; border-radius: 28px; }
 .resalte { color: var(--azul); }
-.flotante { position: absolute; left: 20px; right: 20px; bottom: 20px; background: var(--blanco); border-radius: 20px; padding: 18px 20px; box-shadow: 0 12px 32px rgba(10, 30, 74, 0.16); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.flotante { position: absolute; left: 20px; right: 20px; bottom: 20px; background: var(--blanco); border-radius: 20px; padding: 18px 20px; box-shadow: var(--sombra-3); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .flotante strong { font-family: var(--titulos); font-size: 18px; color: var(--marino); display: block; }
 .cifras { padding-bottom: 56px; --min: 200px; gap: 16px; }
 .cifra { padding: 22px 24px; border-radius: 20px; background: var(--fondo); }
