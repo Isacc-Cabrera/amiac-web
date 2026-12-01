@@ -56,13 +56,22 @@ personal (`Isacc-Cabrera`) y conectar Netlify. No tocar el repo ni la cuenta de 
 
 ## Netlify
 
-- El proyecto **ya existe**: `amiac-rediseno` (id `ff6ef1e8-1a63-49e1-99bd-94099e3534ae`), equipo `cabrera-angel-isacc`.
+- Proyecto `amiac-rediseno` (id `ff6ef1e8-1a63-49e1-99bd-94099e3534ae`), equipo `cabrera-angel-isacc`.
   URL: https://amiac-rediseno.netlify.app · Panel: https://app.netlify.com/projects/amiac-rediseno
-- Todavía **no tiene ningún deploy** (el entorno donde se construyó el sitio no tenía salida a Netlify).
-- Deploy manual desde esta carpeta, mientras se conecta el repo:
-  ```
-  npx netlify-cli login
-  npx netlify-cli deploy --prod --dir public --site ff6ef1e8-1a63-49e1-99bd-94099e3534ae
-  ```
-  Ojo: una vez conectado el repo, cada push a `main` reemplaza lo que se haya subido a mano.
-- Añadir `.netlify` al `.gitignore` (ya está).
+- Publicado con `npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir public` (paso 14 del
+  bundle `blueprints/amiac-terminar-sitio/`). La fecha exacta está en Netlify → Deploys y en
+  `git log -1 paso-13`.
+- Formulario `boletin` registrado en Netlify Forms (Form detection activada). Las suscripciones se ven
+  en Netlify → Forms.
+- El repo `Isacc-Cabrera/amiac-web` (privado) **no** está conectado a Netlify: cada publicación es manual
+  con el comando de arriba. Conectarlo requiere antes decidir cómo evitar que Netlify instale las
+  devDependencies (sharp, playwright) en cada build.
+
+## Pendiente para el lanzamiento en el dominio definitivo
+
+- Quitar la barra de vista previa (`meta.vistaPrevia = false` desde el importador) y el `noindex`
+  (meta de las 5 páginas y `X-Robots-Tag` de `netlify.toml`).
+- Redirecciones de las URL antiguas (`historia-amiac.html`, `eventos.php` y las demás URL antiguas de amiac.org) en `netlify.toml`.
+- Confirmar con AMIAC: correo de contacto, cifra de números de académico, inaugurador del Simposio,
+  "Cynthia Solís Arredonddo" y el texto del Aviso de Privacidad aplicable al boletín.
+- Alojar los videos fuera de amiac.org antes de cambiar el dominio.
