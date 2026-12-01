@@ -233,9 +233,35 @@
     var r = $("#redes");
     if (r) { vaciar(r); Object.keys(meta.redes || {}).forEach(function (k) { r.appendChild(h("a", { class: "btn btn-borde btn-chico", href: meta.redes[k], rel: "noopener", text: k })); }); listo(r); }
     var f = $("#boletin");
-    if (f) f.addEventListener("submit", function (e) {
+    if (!f) return;
+    f.addEventListener("submit", function (e) {
       e.preventDefault();
-      $("#boletin-msg").textContent = correo ? "El boletín se activará al publicar el sitio. Mientras tanto, escríbenos a " + correo + "." : "El boletín se activará al publicar el sitio.";
+      var msg = $("#boletin-msg"), boton = $('button[type="submit"]', f);
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      var datos = [];
+      new FormData(f).forEach(function (valor, clave) { datos.push(encodeURIComponent(clave) + "=" + encodeURIComponent(valor)); });
+      msg.className = "nota";
+      msg.textContent = "";
+      boton.setAttribute("aria-busy", "true");
+      boton.disabled = true;
+      function restaurar() { boton.removeAttribute("aria-busy"); boton.disabled = false; }
+      function fallo() {
+        msg.className = "nota nota-error";
+        msg.textContent = correo ? "No pudimos registrar tu correo. Escríbenos a " + correo + "." : "No pudimos registrar tu correo. Intenta de nuevo más tarde.";
+      }
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", "/");
+      xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          msg.className = "nota nota-exito";
+          msg.textContent = "Listo: te enviaremos la invitación a la próxima sesión.";
+          f.reset();
+        } else fallo();
+        restaurar();
+      };
+      xhr.onerror = function () { fallo(); restaurar(); };
+      xhr.send(datos.join("&"));
     });
   }
 

@@ -119,8 +119,10 @@
   <div class="panel panel-tinte pila">
     <h2 style="font-size:30px">Boletín AMIAC</h2>
     <p style="color:var(--texto-2)">Recibe la invitación a cada sesión mensual y las novedades de la Academia.</p>
-    <form id="boletin" class="fila" style="width:100%;align-items:flex-end;gap:10px">
-      <div class="campo"><label for="bol">Correo electrónico</label><input id="bol" type="email" required placeholder="nombre@correo.com" autocomplete="email"></div>
+    <form id="boletin" name="boletin" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="fila" style="width:100%;align-items:flex-end;gap:10px">
+      <input type="hidden" name="form-name" value="boletin">
+      <p class="sr"><label>No llenar este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="campo"><label for="bol">Correo electrónico</label><input id="bol" name="email" type="email" required placeholder="nombre@correo.com" autocomplete="email"></div>
       <button class="btn btn-primario" type="submit">Suscribirme</button>
     </form>
     <p class="nota" id="boletin-msg" role="status"></p>

@@ -47,7 +47,6 @@
   --esqueleto-brillo: #f4f6fb;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; font-family: var(--cuerpo); font-size: 16px; line-height: 1.55; color: var(--texto); background: var(--fondo); }
 img { max-width: 100%; height: auto; display: block; }
@@ -272,4 +271,8 @@ a.tarjeta:active, button.tarjeta:active:not(:disabled), .tema:active, .asesor:ac
 @media (prefers-reduced-motion: reduce) {
   .esqueleto, .cargando, .entra { animation: none; }
 }
+/* Mensajes del boletín (paso 7): texto blanco sobre --exito / --error, pares verificados ≥ 4.5:1 */
+.nota-exito, .nota-error { padding: var(--esp-2) var(--esp-4); border-radius: 12px; font-weight: 600; color: var(--blanco); }
+.nota-exito { background: var(--exito); }
+.nota-error { background: var(--error); }
 [hidden] { display: none !important; }
